@@ -1,0 +1,40 @@
+---
+// Header: faceted wordmark (the brand anchor) + restrained nav.
+---
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="AIE101 首页">
+      <img src="/design-system/logotype/aie101-wordmark-final.svg" alt="AIE101" height="26" />
+    </a>
+    <nav class="nav">
+      <a href="/">文章</a>
+      <span class="mono muted">/</span>
+      <span class="eyebrow">DEPTH OVER HYPE</span>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    border-bottom: var(--hair) solid var(--line);
+    background: color-mix(in srgb, var(--bg-void) 55%, transparent);
+    backdrop-filter: blur(6px);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+  .brand { border: 0; display: inline-flex; align-items: center; }
+  .brand img { display: block; }
+  .nav { display: flex; align-items: center; gap: var(--sp-4); }
+  .nav a { color: var(--text-body); border: 0; font-size: var(--t-sm); }
+  .nav a:hover { color: var(--gold); }
+  @media (max-width: 640px) {
+    .nav .eyebrow { display: none; }
+  }
+</style>

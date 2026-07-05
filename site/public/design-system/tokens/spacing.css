@@ -1,0 +1,27 @@
+/* ============================================================
+   AIE101 — Spacing & structure tokens
+   4px base. The system is grid-disciplined: hairline dividers,
+   right angles only (radius 0), a fixed column rhythm.
+   ============================================================ */
+:root{
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+  --sp-12: 48px;
+  --sp-16: 64px;
+  --sp-20: 80px;
+
+  --gutter: 48px;          /* page side padding            */
+  --col: 57px;             /* vertical hairline grid unit  */
+
+  /* radius — the brand is RIGHT-ANGLE. Keep at 0. */
+  --radius: 0px;
+  --radius-mark: 2px;      /* the only allowed softening: badge corners */
+
+  --hair: 1px;             /* every divider / border weight */
+}

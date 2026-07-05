@@ -1,0 +1,32 @@
+---
+// Footer: signature corner. Dog mascot mark is pending redraw (readme ⏳),
+// so the signature is set in type until the final silhouette lands.
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <img src="/design-system/logotype/aie101-icon-a1.svg" alt="A1" height="20" />
+      <span class="eyebrow">AIE101 · 黑犬 momo</span>
+    </div>
+    <p class="mono muted">© {year} — 独立技术专栏 · 非入门教程 · 不追热点</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: var(--hair) solid var(--line);
+    margin-top: var(--sp-20);
+    padding-block: var(--sp-8);
+  }
+  .footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-4);
+    flex-wrap: wrap;
+  }
+  .footer-inner > div { display: inline-flex; align-items: center; gap: var(--sp-3); }
+  .footer-inner img { display: block; opacity: 0.9; }
+  .footer-inner p { margin: 0; font-size: var(--t-xs); }
+</style>

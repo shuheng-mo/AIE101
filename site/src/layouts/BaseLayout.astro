@@ -1,0 +1,35 @@
+---
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import '../styles/site.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description = 'AIE101 — 面向中文 AI 应用工程师的深度技术专栏' } = Astro.props;
+const fullTitle = title === 'AIE101' ? title : `${title} · AIE101`;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/design-system/logotype/aie101-icon-bg.svg" />
+    <!-- Design system tokens (@font-face, colors, type, spacing).
+         Served statically from public/ so @font-face relative URLs resolve.
+         site.css (element styling on these tokens) is imported above and
+         bundled by Astro. -->
+    <link rel="stylesheet" href="/design-system/styles.css" />
+  </head>
+  <body>
+    <SiteHeader />
+    <main class="wrap">
+      <slot />
+    </main>
+    <SiteFooter />
+  </body>
+</html>

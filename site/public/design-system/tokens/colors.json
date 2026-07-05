@@ -1,0 +1,94 @@
+{
+  "$schema-note": "AIE101 Grape palette. HSL is COMPUTED from hex (spec §3). Do not hand-edit HSL.",
+  "family": "Grape violet (hue 262–270°, single family)",
+  "ramp": {
+    "grape-1000": {
+      "hex": "#100819",
+      "hsl": "H268 S52 L6"
+    },
+    "grape-950": {
+      "hex": "#150c26",
+      "hsl": "H261 S52 L10"
+    },
+    "grape-900": {
+      "hex": "#1b0f33",
+      "hsl": "H260 S55 L13"
+    },
+    "grape-800": {
+      "hex": "#22123f",
+      "hsl": "H261 S56 L16"
+    },
+    "grape-700": {
+      "hex": "#2c1852",
+      "hsl": "H261 S55 L21"
+    },
+    "grape-600": {
+      "hex": "#341a5e",
+      "hsl": "H263 S57 L24"
+    },
+    "grape-500": {
+      "hex": "#4d2a86",
+      "hsl": "H263 S52 L35"
+    },
+    "grape-400": {
+      "hex": "#6a45ad",
+      "hsl": "H261 S43 L47"
+    },
+    "grape-300": {
+      "hex": "#8f6fd4",
+      "hsl": "H259 S54 L63"
+    },
+    "grape-200": {
+      "hex": "#c4a8ff",
+      "hsl": "H259 S100 L83"
+    },
+    "grape-100": {
+      "hex": "#e2d6ff",
+      "hsl": "H258 S100 L92"
+    }
+  },
+  "accents": {
+    "gold": {
+      "hex": "#e7b64b",
+      "hsl": "H41 S76 L60"
+    },
+    "gold-deep": {
+      "hex": "#c8952b",
+      "hsl": "H41 S65 L48"
+    },
+    "paper": {
+      "hex": "#f4f1fb",
+      "hsl": "H258 S56 L96"
+    },
+    "paper-dim": {
+      "hex": "#b3a9d4",
+      "hsl": "H254 S33 L75"
+    },
+    "paper-mute": {
+      "hex": "#8479a8",
+      "hsl": "H254 S21 L57"
+    }
+  },
+  "hairlines": {
+    "line": "rgba(196,168,255,0.18)",
+    "line-soft": "rgba(196,168,255,0.10)",
+    "line-gold": "rgba(231,182,75,0.45)"
+  },
+  "semantic": {
+    "bg-void": "grape-1000",
+    "bg-base": "grape-950",
+    "surface": "grape-900",
+    "surface-raised": "grape-800",
+    "border": "line",
+    "border-strong": "grape-500",
+    "text-strong": "paper",
+    "text-body": "paper-dim",
+    "text-muted": "paper-mute",
+    "text-accent": "grape-200",
+    "text-gold": "gold"
+  },
+  "gradients": {
+    "grad-cover": "radial-gradient(130% 90% at 85% 0%, #3a1f70 0%, rgba(58,31,112,0) 55%), linear-gradient(155deg, #22123f 0%, #150c26 100%)",
+    "grad-panel": "radial-gradient(140% 120% at 30% 0%, #2c1852 0%, rgba(44,24,82,0) 60%), linear-gradient(160deg, #1b0f33 0%, #120a24 100%)"
+  }
+}

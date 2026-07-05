@@ -1,0 +1,120 @@
+/* ============================================================
+   AIE101 — site element styling.
+   Loaded AFTER /design-system/styles.css (which defines the tokens).
+   Turns the Grape tokens into real element rules. Restraint over
+   decoration: 1px hairlines, right angles (radius 0), aligned grid.
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--grad-panel) fixed;
+  background-color: var(--bg-base);
+  color: var(--text-body);
+  font-family: var(--font-cjk);
+  font-size: var(--t-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--track-cjk);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* --- layout scaffold --- */
+.wrap {
+  max-width: 960px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+@media (max-width: 640px) {
+  :root { --gutter: 24px; }
+}
+
+/* --- headings: solid squarish 黑体, jumps out of dark --- */
+h1, h2, h3, h4 {
+  font-family: var(--font-cjk);
+  font-weight: var(--w-black);
+  color: var(--text-strong);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--track-cjk);
+  margin: 0 0 var(--sp-4);
+}
+h1 { font-size: var(--t-h1); line-height: var(--lh-tight); }
+h2 { font-size: var(--t-h2); margin-top: var(--sp-12); }
+h3 { font-size: var(--t-h3); margin-top: var(--sp-8); }
+
+p { margin: 0 0 var(--sp-5); }
+a { color: var(--text-accent); text-decoration: none; border-bottom: var(--hair) solid var(--line-gold); }
+a:hover { color: var(--gold); }
+
+strong { color: var(--text-strong); font-weight: var(--w-bold); }
+
+hr {
+  border: 0;
+  border-top: var(--hair) solid var(--line);
+  margin: var(--sp-12) 0;
+}
+
+/* --- Latin / numeric display uses Space Grotesk --- */
+.display, .latin {
+  font-family: var(--font-display);
+  letter-spacing: var(--track-tight);
+  font-weight: var(--w-bold);
+  color: var(--text-strong);
+}
+
+/* --- mono labels / eyebrows / issue numbers --- */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  font-weight: var(--w-med);
+  letter-spacing: var(--track-eyebrow);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.mono { font-family: var(--font-mono); letter-spacing: var(--track-mono); }
+.issue {
+  font-family: var(--font-mono);
+  color: var(--gold);
+  letter-spacing: var(--track-mono);
+}
+
+/* --- code: JetBrains Mono, right angles --- */
+code, pre, kbd {
+  font-family: var(--font-mono);
+  font-size: var(--t-sm);
+}
+:not(pre) > code {
+  background: var(--surface);
+  border: var(--hair) solid var(--line);
+  padding: 0.1em 0.4em;
+  color: var(--text-accent);
+}
+pre {
+  background: var(--grape-1000);
+  border: var(--hair) solid var(--line);
+  border-left: 2px solid var(--line-gold);
+  border-radius: var(--radius);
+  padding: var(--sp-5) var(--sp-6);
+  overflow-x: auto;
+  line-height: 1.6;
+  color: var(--text-body);
+}
+pre code { background: none; border: 0; padding: 0; color: inherit; }
+
+blockquote {
+  margin: var(--sp-6) 0;
+  padding: var(--sp-2) 0 var(--sp-2) var(--sp-5);
+  border-left: 2px solid var(--line-gold);
+  color: var(--text-muted);
+}
+
+/* --- the hairline rule element, used as a section divider --- */
+.rule { border-top: var(--hair) solid var(--line); }
+
+/* --- utility --- */
+.muted { color: var(--text-muted); }
+.gold  { color: var(--gold); }

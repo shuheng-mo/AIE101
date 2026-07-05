@@ -1,0 +1,59 @@
+{
+  "$schema-note": "AIE101 typography tokens (mirrors tokens/typography.css).",
+  "families": {
+    "display": {
+      "stack": "\"Space Grotesk\", system-ui, sans-serif",
+      "role": "Latin / numbers display",
+      "self_hosted": true,
+      "tracking": "-0.03em"
+    },
+    "cjk": {
+      "stack": "\"Noto Sans SC\", \"PingFang SC\", system-ui, sans-serif",
+      "role": "Chinese titles/body (900 for authoritative titles)",
+      "self_hosted": true,
+      "variable": "100-900"
+    },
+    "mono": {
+      "stack": "\"JetBrains Mono\", ui-monospace, \"SF Mono\", monospace",
+      "role": "code / labels / issue no.",
+      "self_hosted": true
+    }
+  },
+  "weights": {
+    "reg": 400,
+    "med": 500,
+    "semi": 600,
+    "bold": 700,
+    "black": 900
+  },
+  "scale_px": {
+    "hero": 78,
+    "title": 62,
+    "h1": 46,
+    "h2": 32,
+    "h3": 24,
+    "lead": 20,
+    "body": 16,
+    "sm": 14,
+    "xs": 12,
+    "micro": 11
+  },
+  "tracking": {
+    "tight": "-0.03em",
+    "cjk": "0.005em",
+    "eyebrow": "0.24em",
+    "mono": "0.14em"
+  },
+  "line_height": {
+    "tight": 1.02,
+    "snug": 1.15,
+    "body": 1.65
+  },
+  "logotype": {
+    "note": "faceted geometric SVG wordmark, NOT a font",
+    "assets": [
+      "logotype/aie101-wordmark-final.svg",
+      "logotype/aie101-icon-a1.svg"
+    ]
+  }
+}

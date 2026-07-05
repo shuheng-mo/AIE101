@@ -1,0 +1,58 @@
+/* ============================================================
+   AIE101 — Webfonts
+   All three families are self-hosted from ../fonts (OFL).
+   Space Grotesk — Latin / numerals (geometric display).
+   Noto Sans SC — Chinese titles/body (solid squarish 黑体),
+     shipped as a variable font covering weights 100–900.
+   JetBrains Mono — mono / terminal / labels.
+   ============================================================ */
+
+/* --- Space Grotesk (Latin / numerals — geometric display) --- */
+/* Variable font: one face spans weights 300–700. */
+@font-face{
+  font-family:"Space Grotesk";
+  font-style:normal; font-weight:300 700;
+  font-display:swap;
+  src:url("../fonts/SpaceGrotesk-Variable.ttf") format("truetype-variations");
+}
+
+/* --- Noto Sans SC (Chinese titles/body — solid squarish 黑体) --- */
+/* Variable font: one face spans weights 100–900. */
+@font-face{
+  font-family:"Noto Sans SC";
+  font-style:normal; font-weight:100 900;
+  font-display:swap;
+  src:url("../fonts/NotoSansSC-Variable.ttf") format("truetype-variations");
+}
+
+/* --- JetBrains Mono (self-hosted) — core weights --- */
+@font-face{
+  font-family:"JetBrains Mono";
+  font-style:normal; font-weight:400;
+  font-display:swap;
+  src:url("../fonts/JetBrainsMono-Regular.ttf") format("truetype");
+}
+@font-face{
+  font-family:"JetBrains Mono";
+  font-style:italic; font-weight:400;
+  font-display:swap;
+  src:url("../fonts/JetBrainsMono-Italic.ttf") format("truetype");
+}
+@font-face{
+  font-family:"JetBrains Mono";
+  font-style:normal; font-weight:500;
+  font-display:swap;
+  src:url("../fonts/JetBrainsMono-Medium.ttf") format("truetype");
+}
+@font-face{
+  font-family:"JetBrains Mono";
+  font-style:normal; font-weight:600;
+  font-display:swap;
+  src:url("../fonts/JetBrainsMono-SemiBold.ttf") format("truetype");
+}
+@font-face{
+  font-family:"JetBrains Mono";
+  font-style:normal; font-weight:700;
+  font-display:swap;
+  src:url("../fonts/JetBrainsMono-Bold.ttf") format("truetype");
+}

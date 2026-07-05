@@ -1,0 +1,55 @@
+/* ============================================================
+   AIE101 — Color tokens
+   Single-family "Grape" violet (hue 262–270°). Deep nightfall
+   base; layering by lightness/saturation only — never a hue
+   jump to blue or pink. Accents: warm gold, cool paper white,
+   same-family high-lightness violet.
+   ============================================================ */
+:root{
+  /* --- core violet ramp (Grape) --- */
+  /* HSL below is COMPUTED from hex (spec §3); do not hand-edit. Actual hue
+     runs H258–268 (design intent was 262–270; hex governs, drift imperceptible). */
+  --grape-1000: #100819;  /* H268 S52 L6  · deepest, page void        */
+  --grape-950:  #150c26;  /* H261 S52 L10 · ink base                  */
+  --grape-900:  #1b0f33;  /* H260 S55 L13 · surface / panel           */
+  --grape-800:  #22123f;  /* H261 S56 L16 · raised surface            */
+  --grape-700:  #2c1852;  /* H261 S55 L21 · elevated surface          */
+  --grape-600:  #341a5e;  /* H263 S57 L24 · borders on dark           */
+  --grape-500:  #4d2a86;  /* H263 S52 L35 · strong border / fill      */
+  --grape-400:  #6a45ad;  /* H261 S43 L47 · interactive violet        */
+  --grape-300:  #8f6fd4;  /* H259 S54 L63 · muted accent              */
+  --grape-200:  #c4a8ff;  /* H259 S100 L83· high-lightness accent     */
+  --grape-100:  #e2d6ff;  /* H258 S100 L92· faint tint                */
+
+  /* --- accents --- */
+  --gold:       #e7b64b;  /* warm gold — brand highlight              */
+  --gold-deep:  #c8952b;  /* pressed / darker gold                    */
+  --paper:      #f4f1fb;  /* cool near-white                          */
+  --paper-dim:  #b3a9d4;  /* dimmed body on dark                      */
+  --paper-mute: #8479a8;  /* muted / captions on dark                 */
+
+  /* --- hairlines (the restraint layer) --- */
+  --line:       rgba(196,168,255,0.18);
+  --line-soft:  rgba(196,168,255,0.10);
+  --line-gold:  rgba(231,182,75,0.45);
+
+  /* --- semantic aliases --- */
+  --bg-void:        var(--grape-1000);
+  --bg-base:        var(--grape-950);
+  --surface:        var(--grape-900);
+  --surface-raised: var(--grape-800);
+  --border:         var(--line);
+  --border-strong:  var(--grape-500);
+
+  --text-strong:    var(--paper);      /* titles, jumps out of dark   */
+  --text-body:      var(--paper-dim);
+  --text-muted:     var(--paper-mute);
+  --text-accent:    var(--grape-200);
+  --text-gold:      var(--gold);
+
+  /* --- signature background gradients (氛围, single-family) --- */
+  --grad-cover: radial-gradient(130% 90% at 85% 0%, #3a1f70 0%, rgba(58,31,112,0) 55%),
+                linear-gradient(155deg, #22123f 0%, #150c26 100%); /* @kind color */
+  --grad-panel: radial-gradient(140% 120% at 30% 0%, #2c1852 0%, rgba(44,24,82,0) 60%),
+                linear-gradient(160deg, #1b0f33 0%, #120a24 100%); /* @kind color */
+}

@@ -1,0 +1,45 @@
+/* ============================================================
+   AIE101 — Typography tokens
+   Latin/number display : Space Grotesk (geometric, techy)
+   Chinese titles/body   : Noto Sans SC (笔画扎实、字面方正黑体)
+   Mono / code / labels  : JetBrains Mono (self-hosted, 工程师气质)
+   Brand logotype        : faceted/chamfered geometric wordmark, supplied
+     as an SVG asset (logotype/aie101-wordmark-final.svg + aie101-icon-a1.svg)
+     — NOT a font. The deprecated "A1 monogram + I-bar" (JetBrains Mono) is retired.
+   ============================================================ */
+:root{
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-cjk:     "Noto Sans SC", "PingFang SC", system-ui, sans-serif;
+  --font-mono:    "JetBrains Mono", ui-monospace, "SF Mono", monospace;
+  --font-mark:    "JetBrains Mono", ui-monospace, monospace;
+
+  /* weights */
+  --w-reg: 400;    /* @kind font */
+  --w-med: 500;    /* @kind font */
+  --w-semi: 600;   /* @kind font */
+  --w-bold: 700;   /* @kind font */
+  /* Noto Sans SC 900 for authoritative CJK titles */
+  --w-black: 900; /* @kind font */
+
+  /* type scale (px) — display down to caption */
+  --t-hero:   78px;   /* cover Latin (C++)             */
+  --t-title:  62px;   /* cover CJK title              */
+  --t-h1:     46px;
+  --t-h2:     32px;
+  --t-h3:     24px;
+  --t-lead:   20px;
+  --t-body:   16px;
+  --t-sm:     14px;
+  --t-xs:     12px;
+  --t-micro:  11px;   /* eyebrows / mono labels       */
+
+  /* tracking */
+  --track-tight:  -0.03em;  /* Latin display            */
+  --track-cjk:     0.005em; /* CJK titles               */
+  --track-eyebrow: 0.24em;  /* uppercase eyebrows       */
+  --track-mono:    0.14em;  /* mono labels / issue no.  */
+
+  --lh-tight: 1.02; /* @kind font */
+  --lh-snug:  1.15; /* @kind font */
+  --lh-body:  1.65; /* @kind font */
+}
