@@ -33,6 +33,8 @@ AIE101_Repo_Setup_Spec.md
 IMPLEMENTATION_PLAN.md
 # 分发/部署 spec 含未公开的分发计划（§5），转 public 前决定不公开，仅本地留存
 docs/phase-f-distribution-spec.md
+# brainstorming 产物（设计 spec / 实施计划）—— 内部规划，仅本地留存
+docs/superpowers/
 
 # 设计系统源文件 —— 权威源仅本地留存；仓库内提交的是 site/public/design-system/ 那份
 # 服务副本。前导斜杠锚定根目录，避免误伤 site/public/design-system/。

@@ -19,15 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-NOTE ON SCOPE — code vs. content.
-
-The MIT license above covers the SOURCE CODE of this repository only: the
-Astro site scaffold, components, build/config, the design-system token files,
-and tooling.
-
-It does NOT cover the editorial CONTENT — the articles/prose under
-`site/src/content/` and their associated brand assets. That content is
-licensed separately under CC BY-NC-ND 4.0. See LICENSE-CONTENT.md.
