@@ -1,0 +1,94 @@
+---
+// Site search — Pagefind UI, lazily loaded on first open (on-demand JS; the
+// rest of the site stays script-light). The /pagefind/ assets only exist in
+// the built output (npm run build / preview), so dev degrades to a notice.
+---
+<dialog id="search-dialog" class="search-dialog" aria-label="站内搜索">
+  <div class="search-head">
+    <span class="eyebrow">搜索 · SEARCH</span>
+    <button type="button" class="search-close" aria-label="关闭搜索" data-search-close>
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <line x1="6" y1="6" x2="18" y2="18" /><line x1="18" y1="6" x2="6" y2="18" />
+      </svg>
+    </button>
+  </div>
+  <div id="search-ui"></div>
+  <p class="search-hint mono muted" hidden data-search-hint>
+    搜索索引仅在构建产物下可用（<code>npm run build</code> / <code>preview</code>）。
+  </p>
+</dialog>
+
+<style>
+  .search-dialog {
+    margin: 9vh auto auto;
+    width: min(640px, 92vw);
+    max-height: 78vh;
+    overflow: auto;
+    background: var(--bg-base);
+    color: var(--text-body);
+    border: var(--hair) solid var(--line);
+    border-radius: var(--radius);
+    padding: var(--sp-5) var(--sp-6) var(--sp-6);
+    /* Pagefind UI theming → Grape tokens */
+    --pagefind-ui-primary: var(--gold);
+    --pagefind-ui-text: var(--text-body);
+    --pagefind-ui-background: var(--surface);
+    --pagefind-ui-border: var(--line);
+    --pagefind-ui-tag: var(--surface-raised);
+    --pagefind-ui-border-width: 1px;
+    --pagefind-ui-border-radius: 0px;
+    --pagefind-ui-font: var(--font-cjk);
+  }
+  .search-dialog::backdrop {
+    background: color-mix(in srgb, var(--bg-void) 72%, transparent);
+    backdrop-filter: blur(3px);
+  }
+  .search-head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: var(--sp-4);
+  }
+  .search-close {
+    display: inline-flex; background: none; border: 0;
+    color: var(--text-muted); cursor: pointer; padding: 4px;
+  }
+  .search-close:hover { color: var(--gold); }
+  .search-hint { font-size: var(--t-sm); margin: var(--sp-2) 0 0; }
+</style>
+
+<script>
+  const dialog = document.getElementById('search-dialog') as HTMLDialogElement | null;
+  const hint = dialog?.querySelector('[data-search-hint]') as HTMLElement | null;
+  let started = false;
+
+  function ensurePagefind() {
+    if (started || !dialog) return;
+    started = true;
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = '/pagefind/pagefind-ui.css';
+    document.head.appendChild(link);
+    const s = document.createElement('script');
+    s.src = '/pagefind/pagefind-ui.js';
+    s.onload = () => {
+      try {
+        // @ts-expect-error — injected global from pagefind-ui.js
+        new window.PagefindUI({ element: '#search-ui', showSubResults: true, resetStyles: false });
+      } catch {
+        if (hint) hint.hidden = false;
+      }
+    };
+    s.onerror = () => { if (hint) hint.hidden = false; };
+    document.body.appendChild(s);
+  }
+
+  document.querySelectorAll('[data-search-trigger]').forEach((btn) => {
+    btn.removeAttribute('disabled');
+    btn.addEventListener('click', () => {
+      ensurePagefind();
+      dialog?.showModal();
+      setTimeout(() => dialog?.querySelector<HTMLInputElement>('input')?.focus(), 50);
+    });
+  });
+  dialog?.querySelector('[data-search-close]')?.addEventListener('click', () => dialog.close());
+  dialog?.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+</script>

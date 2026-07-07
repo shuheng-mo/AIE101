@@ -1,50 +1,31 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PostCard from '../components/PostCard.astro';
+import HomeCover from '../components/HomeCover.astro';
+import SeriesGroup from '../components/SeriesGroup.astro';
+import RoadmapTeaser from '../components/RoadmapTeaser.astro';
+import AboutTeaser from '../components/AboutTeaser.astro';
+import { getPostsBySeries } from '../lib/posts';
 
-const posts = (await getCollection('posts', ({ data }) => !data.draft))
-  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const groups = await getPostsBySeries();
 ---
 <BaseLayout title="AIE101">
-  <section class="hero">
-    <span class="eyebrow">AI ENGINEERING · 中文技术专栏</span>
-    <h1>
-      判断力优先。<br />
-      <span class="latin">Depth</span> over hype.
-    </h1>
-    <p class="lead muted">
-      面向有经验的 AI 应用工程师——不追热点，不做入门教程。
-      硬核、克制、直给的技术判断，经得起审视。
-    </p>
-  </section>
+  <HomeCover />
 
-  <section class="list">
-    <div class="list-head">
-      <span class="eyebrow">最新文章</span>
-      <span class="mono muted">{posts.length} 篇</span>
-    </div>
-    {posts.map((p) => (
-      <PostCard
-        href={`/posts/${p.id}/`}
-        title={p.data.title}
-        series={p.data.series}
-        issue={p.data.issue}
-        latin={p.data.latin}
-        date={p.data.date}
-        summary={p.data.summary}
-      />
-    ))}
-  </section>
+  {groups.map((g) => (
+    <SeriesGroup label={g.label} latin={g.latin} posts={g.posts} />
+  ))}
+
+  <p class="more">
+    <a href="/posts/">查看全部文章 →</a>
+  </p>
+
+  <RoadmapTeaser />
+  <AboutTeaser />
 </BaseLayout>
 
 <style>
-  .hero { padding: var(--sp-20) 0 var(--sp-16); }
-  .hero h1 { font-size: var(--t-title); margin-bottom: var(--sp-6); }
-  .hero h1 .latin { color: var(--gold); }
-  .lead { font-size: var(--t-lead); max-width: 44ch; }
-  .list-head {
-    display: flex; align-items: baseline; justify-content: space-between;
-    padding-bottom: var(--sp-3);
-  }
+  /* aligns the "all posts" link under the zone body column, no extra divider */
+  .more { margin: 0; padding: var(--sp-4) 0 0; }
+  @media (min-width: 721px) { .more { padding-left: calc(168px + var(--sp-8)); } }
+  .more a { font-size: var(--t-sm); }
 </style>

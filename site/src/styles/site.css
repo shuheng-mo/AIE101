@@ -115,6 +115,44 @@ blockquote {
 /* --- the hairline rule element, used as a section divider --- */
 .rule { border-top: var(--hair) solid var(--line); }
 
+/* --- buttons: right-angle hairline boxes (no rounded candy) --- */
+.btn {
+  display: inline-flex; align-items: center; gap: var(--sp-2);
+  font-family: var(--font-mono); font-size: var(--t-sm);
+  color: var(--text-strong);
+  border: var(--hair) solid var(--line-gold);
+  border-radius: var(--radius);
+  padding: var(--sp-3) var(--sp-5);
+  background: color-mix(in srgb, var(--surface) 40%, transparent);
+  transition: border-color .18s ease, color .18s ease, background .18s ease;
+}
+.btn:hover { color: var(--gold); border-color: var(--gold); }
+.btn.ghost { border-color: var(--line); color: var(--text-body); background: none; }
+.btn.ghost:hover { color: var(--gold); border-color: var(--line-gold); }
+
+/* --- editorial zone: left-margin label + content, hairline divider --- */
+.zone {
+  display: grid;
+  grid-template-columns: 168px 1fr;
+  gap: var(--sp-8);
+  padding-block: var(--sp-12);
+  border-top: var(--hair) solid var(--line);
+}
+.zone-label { display: flex; flex-direction: column; gap: var(--sp-2); align-self: start; }
+.zone-body { min-width: 0; }
+.zone-body > :last-child { margin-bottom: 0; }
+@media (max-width: 720px) {
+  .zone { grid-template-columns: 1fr; gap: var(--sp-4); padding-block: var(--sp-10); }
+}
+
+/* --- page header block (section landing pages) --- */
+.page-head { padding: var(--sp-12) 0 var(--sp-4); }
+.page-head h1 { font-size: var(--t-h1); margin: var(--sp-3) 0 var(--sp-3); }
+.page-head .lead { font-size: var(--t-lead); max-width: 52ch; }
+
+/* --- narrow document column for prose pages (about, roadmap) --- */
+.doc { max-width: 68ch; padding-bottom: var(--sp-8); }
+
 /* --- utility --- */
 .muted { color: var(--text-muted); }
 .gold  { color: var(--gold); }

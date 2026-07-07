@@ -13,7 +13,7 @@ const { title, series, issue, latin, date, summary } = post.data;
 const dateStr = date.toISOString().slice(0, 10);
 ---
 <BaseLayout title={title} description={summary}>
-  <article class="article">
+  <article class="article" data-pagefind-body>
     <header class="article-head">
       <div class="article-meta">
         {series && <span class="eyebrow">{series}</span>}

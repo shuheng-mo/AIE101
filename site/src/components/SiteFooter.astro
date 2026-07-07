@@ -1,15 +1,22 @@
 ---
-// Footer: signature corner. Dog mascot mark is pending redraw (readme ⏳),
+// Footer: nav + signature corner. Dog mascot mark is pending redraw,
 // so the signature is set in type until the final silhouette lands.
+const repo = 'https://github.com/shuheng-mo/AIE101';
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <div>
+    <nav class="footer-nav" aria-label="页脚导航">
+      <a href="/posts/">文章</a>
+      <a href="/roadmap/">路线图</a>
+      <a href="/about/">关于</a>
+      <a href={repo} target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <div class="sig">
       <img src="/design-system/logotype/aie101-icon-a1.svg" alt="A1" height="20" />
       <span class="eyebrow">AIE101 · 黑犬 momo</span>
     </div>
-    <p class="mono muted">© {year} — 独立技术专栏 · 非入门教程 · 不追热点</p>
+    <p class="mono muted copy">© {year} — 独立技术专栏 · 非入门教程 · 不追热点</p>
   </div>
 </footer>
 
@@ -23,10 +30,13 @@ const year = new Date().getFullYear();
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--sp-4);
+    gap: var(--sp-5);
     flex-wrap: wrap;
   }
-  .footer-inner > div { display: inline-flex; align-items: center; gap: var(--sp-3); }
-  .footer-inner img { display: block; opacity: 0.9; }
-  .footer-inner p { margin: 0; font-size: var(--t-xs); }
+  .footer-nav { display: inline-flex; align-items: center; gap: var(--sp-5); }
+  .footer-nav a { color: var(--text-body); border: 0; font-size: var(--t-sm); }
+  .footer-nav a:hover { color: var(--gold); }
+  .sig { display: inline-flex; align-items: center; gap: var(--sp-3); }
+  .sig img { display: block; opacity: 0.9; }
+  .copy { margin: 0; font-size: var(--t-xs); width: 100%; }
 </style>

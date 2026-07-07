@@ -1,0 +1,35 @@
+---
+// Homepage cover — composed "issue cover", not a list. Brand display type.
+const manifestoHref = '/posts/aie101-000-manifesto/';
+const repo = 'https://github.com/shuheng-mo/AIE101';
+---
+<section class="cover">
+  <div class="cover-top">
+    <span class="eyebrow">AIE101 · AI ENGINEERING · 中文技术专栏 · 2026</span>
+    <span class="eyebrow cover-oss">OPEN SOURCE · MIT</span>
+  </div>
+  <h1 class="cover-title">
+    判断力优先。<br /><span class="latin">Depth</span> over hype.
+  </h1>
+  <p class="cover-thesis muted">
+    把中文互联网的 AI 工程叙事，校准回这个行业的前沿。面向有经验的 AI 应用工程师——
+    不追热点，不做入门教程，硬核、克制、直给的技术判断。
+  </p>
+  <div class="cover-cta">
+    <a class="btn" href={manifestoHref}>读发刊词 →</a>
+    <a class="btn ghost" href={repo} target="_blank" rel="noopener">GitHub</a>
+  </div>
+</section>
+
+<style>
+  .cover { padding: var(--sp-16) 0 var(--sp-8); }
+  .cover-top {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: var(--sp-4); flex-wrap: wrap; margin-bottom: var(--sp-8);
+  }
+  .cover-oss { color: var(--gold); }
+  .cover-title { font-size: var(--t-title); margin-bottom: var(--sp-6); }
+  .cover-title .latin { color: var(--gold); }
+  .cover-thesis { font-size: var(--t-lead); max-width: 52ch; margin-bottom: var(--sp-8); }
+  .cover-cta { display: flex; gap: var(--sp-3); flex-wrap: wrap; }
+</style>

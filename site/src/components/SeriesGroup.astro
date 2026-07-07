@@ -1,0 +1,39 @@
+---
+// One series group: left-margin label + that series' post cards.
+// Shared by the homepage and the /posts/ index.
+import PostCard from './PostCard.astro';
+import type { CollectionEntry } from 'astro:content';
+interface Props {
+  label: string;
+  latin: string;
+  posts: CollectionEntry<'posts'>[];
+}
+const { label, latin, posts } = Astro.props;
+---
+<section class="zone">
+  <div class="zone-label">
+    <span class="eyebrow">{label}</span>
+    {latin && <span class="latin series-latin">{latin}</span>}
+    <span class="mono muted count">{posts.length} 篇</span>
+  </div>
+  <div class="zone-body">
+    {posts.map((p) => (
+      <PostCard
+        href={`/posts/${p.id}/`}
+        title={p.data.title}
+        series={p.data.series}
+        issue={p.data.issue}
+        latin={p.data.latin}
+        date={p.data.date}
+        summary={p.data.summary}
+      />
+    ))}
+  </div>
+</section>
+
+<style>
+  .series-latin { font-size: var(--t-lead); }
+  .count { font-size: var(--t-xs); }
+  /* first card in a group already has a top hairline; keep it tight to the label row */
+  .zone-body :global(.card:first-child) { border-top: 0; padding-top: 0; }
+</style>
