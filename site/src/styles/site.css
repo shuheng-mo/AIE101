@@ -152,8 +152,19 @@ blockquote {
   .zone { grid-template-columns: 1fr; gap: var(--sp-4); padding-block: var(--sp-10); }
 }
 
+/* --- back link (section landing pages → home) --- */
+.back-link {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: var(--t-sm);
+  color: var(--text-muted);
+  border: 0;
+  margin-top: var(--sp-10);
+}
+.back-link:hover { color: var(--gold); }
+
 /* --- page header block (section landing pages) --- */
-.page-head { padding: var(--sp-12) 0 var(--sp-4); }
+.page-head { padding: var(--sp-6) 0 var(--sp-4); }
 .page-head h1 { font-size: var(--t-h1); margin: var(--sp-3) 0 var(--sp-3); }
 .page-head .lead { font-size: var(--t-lead); max-width: 52ch; }
 

@@ -7,6 +7,7 @@ const groups = await getPostsBySeries();
 const total = groups.reduce((n, g) => n + g.posts.length, 0);
 ---
 <BaseLayout title="文章">
+  <a class="back-link" href="/">← 返回首页</a>
   <section class="page-head">
     <span class="eyebrow">全部文章 · ARTICLES</span>
     <h1>文章</h1>
