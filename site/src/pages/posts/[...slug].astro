@@ -8,44 +8,139 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
 const { title, series, issue, latin, date, summary } = post.data;
 const dateStr = date.toISOString().slice(0, 10);
+// Outline = the article's H2 section headings (Astro auto-assigns id slugs).
+const toc = headings.filter((h) => h.depth === 2 && h.slug);
 ---
-<BaseLayout title={title} description={summary}>
-  <article class="article" data-pagefind-body>
-    <header class="article-head">
-      <div class="article-meta">
-        {series && <span class="eyebrow">{series}</span>}
-        {issue !== undefined && <span class="issue">#{issue}</span>}
-        <span class="mono muted article-date">{dateStr}</span>
+<BaseLayout title={title} description={summary} mainClass="wrap-wide">
+  <div class="article-layout">
+    <article class="article" data-pagefind-body>
+      <header class="article-head">
+        <div class="article-meta">
+          {series && <span class="eyebrow">{series}</span>}
+          {issue !== undefined && <span class="issue">#{issue}</span>}
+          <span class="mono muted article-date">{dateStr}</span>
+        </div>
+        <h1>
+          {latin && <span class="latin">{latin}</span>}
+          {title}
+        </h1>
+        <p class="lead muted article-summary">{summary}</p>
+        <div class="rule"></div>
+      </header>
+      <div class="prose">
+        <Content />
       </div>
-      <h1>
-        {latin && <span class="latin">{latin}</span>}
-        {title}
-      </h1>
-      <p class="lead muted">{summary}</p>
-      <div class="rule"></div>
-    </header>
-    <div class="prose">
-      <Content />
-    </div>
-    <footer class="article-foot">
-      <div class="rule"></div>
-      <a href="/" class="mono">← 返回文章列表</a>
-    </footer>
-  </article>
+      <footer class="article-foot">
+        <div class="rule"></div>
+        <a href="/posts/" class="mono">← 返回文章列表</a>
+      </footer>
+    </article>
+
+    {toc.length > 0 && (
+      <aside class="toc" aria-label="文章大纲">
+        <div class="toc-inner">
+          <span class="eyebrow toc-title">目录 · CONTENTS</span>
+          <nav>
+            <ol>
+              {toc.map((h) => (
+                <li><a href={`#${h.slug}`} data-toc={h.slug}>{h.text}</a></li>
+              ))}
+            </ol>
+          </nav>
+        </div>
+      </aside>
+    )}
+  </div>
 </BaseLayout>
 
 <style>
-  .article { padding-top: var(--sp-12); max-width: 68ch; }
+  .article-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 248px;
+    gap: var(--sp-16);
+    align-items: start;
+    padding-top: var(--sp-12);
+  }
+  /* content fills the wide column — use the horizontal space, no centered strip */
+  .article { min-width: 0; }
+
   .article-head { margin-bottom: var(--sp-8); }
   .article-meta { display: flex; align-items: baseline; gap: var(--sp-3); margin-bottom: var(--sp-4); }
   .article-date { font-size: var(--t-xs); margin-left: auto; }
   .article-head h1 { font-size: var(--t-h1); }
   .article-head h1 .latin { color: var(--gold); margin-right: 0.35em; }
-  .article-head .lead { font-size: var(--t-lead); margin-top: var(--sp-4); }
+  .article-head .article-summary { font-size: var(--t-lead); margin-top: var(--sp-4); }
   .article-head .rule { margin-top: var(--sp-8); }
   .article-foot { margin-top: var(--sp-16); }
   .article-foot a { border: 0; display: inline-block; margin-top: var(--sp-6); }
+
+  /* anchor jumps clear the sticky header */
+  .prose :global(h2), .prose :global(h3) { scroll-margin-top: 84px; }
+
+  /* --- outline sidebar --- */
+  .toc { position: sticky; top: 80px; align-self: start; }
+  .toc-inner {
+    max-height: calc(100vh - 100px);
+    overflow-y: auto;      /* only scrolls if the outline is taller than the viewport */
+    overflow-x: hidden;    /* no stray horizontal scrollbar */
+  }
+  .toc-title { display: block; margin-bottom: var(--sp-5); }
+  .toc ol {
+    list-style: none; margin: 0; padding: 0;
+    display: flex; flex-direction: column; gap: var(--sp-4);
+    counter-reset: toc;
+  }
+  .toc a {
+    display: flex; gap: var(--sp-3); align-items: baseline;
+    border: 0; border-left: 2px solid transparent;
+    padding-left: var(--sp-3);
+    color: var(--text-muted);
+    font-size: var(--t-xs);
+    line-height: 1.5;
+    transition: color .15s ease, border-color .15s ease;
+  }
+  .toc a::before {
+    counter-increment: toc;
+    content: counter(toc, decimal-leading-zero);
+    font-family: var(--font-mono);
+    font-size: var(--t-micro);
+    opacity: 0.5;
+    flex: none;
+  }
+  .toc a:hover { color: var(--text-body); }
+  .toc a[data-active] { color: var(--gold); border-left-color: var(--gold); }
+  .toc a[data-active]::before { opacity: 1; }
+
+  @media (max-width: 900px) {
+    .article-layout { grid-template-columns: 1fr; gap: 0; }
+    .article { margin-inline: auto; }
+    .toc { display: none; }
+  }
 </style>
+
+<script>
+  // Scroll-spy: highlight the outline entry for the section currently in view.
+  const links = new Map<string, Element>();
+  document.querySelectorAll('.toc a[data-toc]').forEach((a) => {
+    const id = a.getAttribute('data-toc');
+    if (id) links.set(id, a);
+  });
+  if (links.size > 0) {
+    const setActive = (id: string) => {
+      links.forEach((l) => l.removeAttribute('data-active'));
+      links.get(id)?.setAttribute('data-active', '');
+    };
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting && e.target.id) setActive(e.target.id);
+        }
+      },
+      { rootMargin: '-72px 0px -70% 0px', threshold: 0 }
+    );
+    document.querySelectorAll('.prose h2[id]').forEach((h) => observer.observe(h));
+  }
+</script>

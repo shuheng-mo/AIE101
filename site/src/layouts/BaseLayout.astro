@@ -7,8 +7,13 @@ import '../styles/site.css';
 interface Props {
   title: string;
   description?: string;
+  mainClass?: string;
 }
-const { title, description = 'AIE101 — 面向中文 AI 应用工程师的深度技术专栏' } = Astro.props;
+const {
+  title,
+  description = 'AIE101 — 面向中文 AI 应用工程师的深度技术专栏',
+  mainClass = 'wrap',
+} = Astro.props;
 const fullTitle = title === 'AIE101' ? title : `${title} · AIE101`;
 ---
 
@@ -28,7 +33,7 @@ const fullTitle = title === 'AIE101' ? title : `${title} · AIE101`;
   </head>
   <body>
     <SiteHeader />
-    <main class="wrap">
+    <main class={mainClass}>
       <slot />
     </main>
     <SiteFooter />
