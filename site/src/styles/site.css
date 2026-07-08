@@ -17,6 +17,9 @@ body {
   color: var(--text-body);
   font-family: var(--font-cjk);
   font-size: var(--t-body);
+  /* body prose runs a touch heavier than Regular: 400 reads thin/strained
+     as light violet CJK on the dark base. 450 adds ink without going muddy. */
+  font-weight: 450;
   line-height: var(--lh-body);
   letter-spacing: var(--track-cjk);
   -webkit-font-smoothing: antialiased;
@@ -25,7 +28,7 @@ body {
 
 /* --- layout scaffold --- */
 .wrap {
-  max-width: 960px;
+  max-width: 1320px;
   margin-inline: auto;
   padding-inline: var(--gutter);
 }

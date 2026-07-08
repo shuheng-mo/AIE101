@@ -1,0 +1,62 @@
+---
+// Full-width anchor strip — the column's differentiators as honest, number-
+// forward facts (cadence / open / free / license), NOT fabricated inventory.
+// Uses the whole content width so the page reads as "filled", and every tile
+// is plainly a label, not a clickable card — no ambiguity about what it is.
+const stats = [
+  { v: '季度', unit: '', label: '真实市场 × JD 对标机制', accent: false },
+  { v: '100', unit: '%', label: '代码开源 · 可复现', accent: false },
+  { v: '0', unit: '', label: '付费墙 · 永久免费', accent: true },
+  { v: 'MIT', unit: '+CC', label: '代码 / 内容双许可', accent: false },
+];
+---
+<section class="stats" aria-label="专栏概览">
+  {stats.map((s) => (
+    <div class="stat">
+      <div class:list={['stat-v', 'latin', { gold: s.accent }]}>
+        {s.v}<span class="stat-unit">{s.unit}</span>
+      </div>
+      <div class="stat-label">{s.label}</div>
+    </div>
+  ))}
+</section>
+
+<style>
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: var(--hair) solid var(--line);
+    border-bottom: var(--hair) solid var(--line);
+    margin-top: var(--sp-4);
+  }
+  .stat {
+    padding: var(--sp-8) var(--sp-6) var(--sp-8) 0;
+    border-left: var(--hair) solid var(--line);
+    padding-left: var(--sp-6);
+  }
+  .stat:first-child { border-left: 0; padding-left: 0; }
+
+  .stat-v {
+    font-size: clamp(30px, 3.6vw, 42px);
+    font-weight: var(--w-bold);
+    line-height: 1;
+    color: var(--text-strong);
+    letter-spacing: var(--track-tight);
+  }
+  .stat-v.gold { color: var(--gold); }
+  .stat-unit { font-size: 0.5em; margin-left: 0.1em; opacity: 0.8; }
+
+  .stat-label {
+    margin-top: var(--sp-3);
+    font-size: var(--t-sm);
+    color: var(--text-muted);
+    line-height: var(--lh-snug);
+  }
+
+  @media (max-width: 720px) {
+    .stats { grid-template-columns: 1fr 1fr; }
+    .stat { padding: var(--sp-6) var(--sp-4); }
+    .stat:nth-child(odd) { border-left: 0; padding-left: 0; }
+    .stat:nth-child(3), .stat:nth-child(4) { border-top: var(--hair) solid var(--line); }
+  }
+</style>

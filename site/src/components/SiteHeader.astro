@@ -3,7 +3,6 @@
 const repo = 'https://github.com/shuheng-mo/AIE101';
 const path = Astro.url.pathname;
 const links = [
-  { href: '/posts/', label: '文章', base: '/posts' },
   { href: '/roadmap/', label: '路线图', base: '/roadmap' },
   { href: '/about/', label: '关于', base: '/about' },
 ];
@@ -66,6 +65,10 @@ const isActive = (base: string) => (path.startsWith(base) ? 'page' : undefined);
   .menu { position: relative; }
   .menu-toggle { display: none; }
   .nav { display: flex; align-items: center; gap: var(--sp-6); }
+  /* A closed <details> hides its content via ::details-content
+     (content-visibility:hidden) in modern engines — which is why the desktop
+     nav was invisible. On desktop there is no toggle, so force it visible. */
+  .menu::details-content { content-visibility: visible; }
   .nav a {
     color: var(--text-body);
     border: 0;

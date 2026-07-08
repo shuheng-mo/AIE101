@@ -13,6 +13,9 @@ const posts = defineCollection({
     latin: z.string().optional(),    // Latin/number display line, e.g. "C++"
     date: z.coerce.date(),
     summary: z.string(),
+    // tags drive routing/grouping: a post tagged "sprint" is a roadmap sprint
+    // and auto-renders in the roadmap list (see pages/roadmap.astro).
+    tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
   }),
 });

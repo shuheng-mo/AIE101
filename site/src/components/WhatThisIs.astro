@@ -1,0 +1,77 @@
+---
+// "What this is" — the column's boundaries, front-loaded and set in two
+// full-width columns (三个"不是" / 三个"是"). This is AIE101's answer to the
+// reference site's "HOW THIS WORKS" multi-column block: real positioning
+// content carrying the horizontal space, no decoration.
+const nots = [
+  ['不是教程搬运工', '不翻译、不缝合。选题先过"是否已被生产共识淘汰"。'],
+  ['不是模型发布测评', '新模型跑分刷屏,与本专栏无关。'],
+  ['不是知识付费漏斗', '永久免费开源,没有"私信解锁完整版"。'],
+];
+const ares = [
+  ['一份能力档案', '用代码说话,全部开源可复现。'],
+  ['一套对标机制', '季度更新:路线图 vs 真实 JD。'],
+  ['一份问责记录', '对不合理的事实直接开火,接受质疑。'],
+];
+---
+<section class="zone">
+  <div class="zone-label">
+    <span class="eyebrow">这是什么</span>
+    <span class="latin what-latin">What&nbsp;it&nbsp;is</span>
+  </div>
+
+  <div class="zone-body">
+    <p class="what-lead">
+      AIE101 只做一件事：把中文互联网的 AI 工程叙事，<strong>校准回这个行业的前沿</strong>。
+      面向围绕强模型构建可靠智能体系统的工程师——不是训练与微调模型本身。
+    </p>
+
+    <div class="what-cols">
+      <div class="what-col">
+        <span class="eyebrow col-head">三个"不是"</span>
+        <dl class="deflist">
+          {nots.map(([t, d]) => (<><dt>{t}</dt><dd>{d}</dd></>))}
+        </dl>
+      </div>
+      <div class="what-col">
+        <span class="eyebrow col-head gold">三个"是"</span>
+        <dl class="deflist">
+          {ares.map(([t, d]) => (<><dt>{t}</dt><dd>{d}</dd></>))}
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .what-latin { font-size: var(--t-lead); }
+  .what-lead { font-size: var(--t-lead); max-width: 58ch; margin: 0 0 var(--sp-8); }
+
+  .what-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-10);
+  }
+  .col-head { display: block; margin-bottom: var(--sp-4); }
+
+  .deflist { margin: 0; }
+  .deflist dt {
+    font-weight: var(--w-bold);
+    color: var(--text-strong);
+    font-size: var(--t-body);
+    margin-top: var(--sp-4);
+    padding-top: var(--sp-4);
+    border-top: var(--hair) solid var(--line);
+  }
+  .deflist dt:first-of-type { margin-top: 0; padding-top: 0; border-top: 0; }
+  .deflist dd {
+    margin: var(--sp-1) 0 0;
+    color: var(--text-muted);
+    font-size: var(--t-sm);
+    line-height: var(--lh-snug);
+  }
+
+  @media (max-width: 720px) {
+    .what-cols { grid-template-columns: 1fr; gap: var(--sp-8); }
+  }
+</style>
