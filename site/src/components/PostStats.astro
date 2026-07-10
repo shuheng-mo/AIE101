@@ -1,0 +1,196 @@
+---
+// Reader-feedback widgets for an article: a view count (article head) and a
+// like call-to-action (article foot). Rendered as two variants of one component
+// so the wiring script — bundled once by Astro even across both instances —
+// lives in a single place. Counts are global (Upstash Redis via /api/*); the
+// "already viewed today" / "already liked" state is per-browser (localStorage).
+//
+// Design-system: line-art SVG icons only (never emoji), right angles, 1px
+// hairlines, JetBrains Mono numerals, gold reserved for the active like state.
+interface Props {
+  slug: string;
+  variant: 'views' | 'like';
+}
+const { slug, variant } = Astro.props;
+---
+{variant === 'views' && (
+  <span class="post-views mono" data-post-slug={slug} title="阅读量">
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+      <path d="M1.5 12S5 5 12 5s10.5 7 10.5 7-3.5 7-10.5 7S1.5 12 1.5 12Z" />
+      <circle cx="12" cy="12" r="3" />
+    </svg>
+    <span class="num" data-post-views>—</span>
+    <span class="label">阅读</span>
+  </span>
+)}
+{variant === 'like' && (
+  <div class="post-endorse">
+    <button
+      type="button"
+      class="post-like mono"
+      data-post-slug={slug}
+      data-post-like
+      aria-pressed="false"
+      aria-label="点赞这篇文章"
+      disabled
+    >
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+        <path d="M12 20.5 3.8 12.3a5 5 0 0 1 7.1-7.1l1.1 1.1 1.1-1.1a5 5 0 1 1 7.1 7.1L12 20.5Z" />
+      </svg>
+      <span class="num" data-post-likes>—</span>
+      <span class="txt">赞</span>
+    </button>
+  </div>
+)}
+
+<style>
+  /* --- view count: a bordered stat chip in the article meta row --- */
+  .post-views {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    padding: 3px var(--sp-3);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    color: var(--text-body);
+    font-size: var(--t-xs);
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .post-views .ico { width: 1.05em; height: 1.05em; opacity: 0.8; }
+  .post-views .num { font-variant-numeric: tabular-nums; font-weight: var(--w-med); }
+  .post-views .label { color: var(--text-muted); }
+
+  /* --- like: a framed, centered call-to-action at the article foot --- */
+  .post-endorse {
+    display: flex;
+    justify-content: center;
+    padding: var(--sp-8) 0;
+  }
+
+  .post-like {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-3);
+    padding: var(--sp-4) var(--sp-8);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);       /* right angles — no candy corners */
+    background: transparent;
+    color: var(--text-body);
+    font-size: var(--t-body);
+    line-height: 1;
+    cursor: pointer;
+    transition: color .15s ease, border-color .15s ease, background-color .15s ease;
+  }
+  .post-like .ico { width: 1.3em; height: 1.3em; transition: transform .2s ease; }
+  .post-like .num { font-variant-numeric: tabular-nums; font-weight: var(--w-med); min-width: 1.5em; text-align: left; }
+  .post-like .txt { color: var(--text-muted); font-size: var(--t-sm); }
+
+  .post-like:hover:not(:disabled) {
+    color: var(--text-strong);
+    border-color: var(--border-strong);
+  }
+  .post-like:disabled { cursor: default; opacity: 0.55; }
+
+  /* active state — the one place gold is allowed here */
+  .post-like.is-liked {
+    color: var(--gold);
+    border-color: var(--gold);
+    background: rgba(231, 182, 75, 0.06);
+  }
+  .post-like.is-liked .ico { fill: var(--gold); stroke: var(--gold); transform: scale(1.06); }
+  .post-like.is-liked .txt { color: var(--gold); }
+</style>
+
+<script>
+  // Wire both widgets. Bundled once even if this <script> ships from both the
+  // `views` and `like` instances. Reads the slug off whichever anchor exists.
+  const anchor = document.querySelector<HTMLElement>('[data-post-slug]');
+  const slug = anchor?.dataset.postSlug;
+  if (slug) {
+    const viewsEl = document.querySelector<HTMLElement>('[data-post-views]');
+    const likesEl = document.querySelector<HTMLElement>('[data-post-likes]');
+    const likeBtn = document.querySelector<HTMLButtonElement>('[data-post-like]');
+
+    const likedKey = `liked:${slug}`;
+    const today = new Date().toISOString().slice(0, 10);
+    const viewedKey = `viewed:${slug}:${today}`;
+    const fmt = (n: number) => n.toLocaleString('en-US');
+
+    let liked = localStorage.getItem(likedKey) === '1';
+    let likesCount: number | null = null;
+
+    const renderLiked = () => {
+      likeBtn?.classList.toggle('is-liked', liked);
+      likeBtn?.setAttribute('aria-pressed', String(liked));
+    };
+    renderLiked();
+
+    // 1. Load current counts.
+    fetch(`/api/post-stats?slug=${encodeURIComponent(slug)}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (!data) return;
+        if (viewsEl && typeof data.views === 'number') viewsEl.textContent = fmt(data.views);
+        if (typeof data.likes === 'number') {
+          likesCount = data.likes;
+          if (likesEl) likesEl.textContent = fmt(data.likes);
+          if (likeBtn) likeBtn.disabled = false; // only enable once we know the count
+        }
+        // 2. Count this view — once per browser per day.
+        if (viewsEl && !localStorage.getItem(viewedKey)) {
+          localStorage.setItem(viewedKey, '1');
+          fetch('/api/view', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ slug }),
+          })
+            .then((r) => (r.ok ? r.json() : null))
+            .then((d) => {
+              if (d && typeof d.views === 'number') viewsEl.textContent = fmt(d.views);
+            })
+            .catch(() => localStorage.removeItem(viewedKey)); // let it retry next visit
+        }
+      })
+      .catch(() => {});
+
+    // 3. Like / unlike — optimistic, with rollback on failure.
+    likeBtn?.addEventListener('click', () => {
+      if (likeBtn.disabled || likesCount === null) return;
+      const next = !liked;
+      const prevCount = likesCount;
+      likeBtn.disabled = true;
+      // optimistic UI
+      liked = next;
+      likesCount = Math.max(0, prevCount + (next ? 1 : -1));
+      if (likesEl) likesEl.textContent = fmt(likesCount);
+      renderLiked();
+      localStorage.setItem(likedKey, next ? '1' : '0');
+      if (!next) localStorage.removeItem(likedKey);
+
+      fetch('/api/like', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ slug, liked: next }),
+      })
+        .then((r) => (r.ok ? r.json() : Promise.reject()))
+        .then((d) => {
+          if (d && typeof d.likes === 'number') {
+            likesCount = d.likes;
+            if (likesEl) likesEl.textContent = fmt(d.likes);
+          }
+          likeBtn.disabled = false;
+        })
+        .catch(() => {
+          // rollback
+          liked = !next;
+          likesCount = prevCount;
+          if (likesEl) likesEl.textContent = fmt(prevCount);
+          renderLiked();
+          if (liked) localStorage.setItem(likedKey, '1');
+          else localStorage.removeItem(likedKey);
+          likeBtn.disabled = false;
+        });
+    });
+  }
+</script>

@@ -77,7 +77,7 @@ Any UI work must obey these (from the "AIE101 Design System" brief). Violating t
 
 ## Security / git hygiene
 
-- Secrets never enter git history — not even "commit then delete" (history keeps it). The site currently needs **no runtime secrets**; `.env.example` is an empty template. Real values go in `.env.local` (gitignored) or Vercel's env panel.
+- Secrets never enter git history — not even "commit then delete" (history keeps it). The site's **only runtime secrets** are the Upstash Redis REST credentials (`UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN`) that back the article view-count / like counters in `site/src/pages/api/*`. They are registered by name in `.env.example`; real values go in `.env.local` (gitignored) or Vercel's env panel — never in git. If the endpoints' env vars are unset, the API returns 5xx and the UI degrades to a `—` placeholder (reading is never blocked).
 - A **local gitleaks pre-commit hook** (`.git/hooks/pre-commit`) blocks staged secrets. It is NOT in the repo — after a fresh clone, reinstall: `brew install gitleaks` and re-add the hook. It substitutes for GitHub Push Protection, which is unavailable on the free private repo (enable it once the repo goes Public).
 - `.gitignore` is intentionally detailed (large design intermediates, `*standalone*.html`, `.vercel/`, etc.) — extend it rather than replacing with a generic template.
 - Deployment target is Vercel + custom domain `aie101.shuheng-mo.com` via Cloudflare CNAME (**DNS only / grey cloud**; never Cloudflare Tunnel; if ever Proxied, SSL/TLS must be Full/Full-strict).

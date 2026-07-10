@@ -10,6 +10,8 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@astrojs/vercel": "^8.2.11",
+    "@upstash/redis": "^1.38.0",
     "astro": "^5.13.0"
   },
   "devDependencies": {
