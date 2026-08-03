@@ -8,13 +8,24 @@ interface Props {
   title: string;
   description?: string;
   mainClass?: string;
+  /** Article `cover` image (ImageMetadata.src) — falls back to the site card. */
+  ogImage?: string;
+  ogImageAlt?: string;
+  ogType?: 'website' | 'article';
 }
 const {
   title,
   description = 'AIE101 — 面向中文 AI 应用工程师的深度技术专栏',
   mainClass = 'wrap',
+  ogImage,
+  ogImageAlt,
+  ogType = 'website',
 } = Astro.props;
 const fullTitle = title === 'AIE101' ? title : `${title} · AIE101`;
+// Absolute URLs — required by every OG/Twitter consumer; relative paths are
+// silently dropped by most crawlers.
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImageUrl = new URL(ogImage ?? '/og-default.png', Astro.site);
 ---
 
 <!doctype html>
@@ -24,6 +35,21 @@ const fullTitle = title === 'AIE101' ? title : `${title} · AIE101`;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical.href} />
+
+    <meta property="og:site_name" content="AIE101" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:image" content={ogImageUrl.href} />
+    <meta property="og:image:alt" content={ogImageAlt ?? fullTitle} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl.href} />
+
     <link rel="icon" type="image/svg+xml" href="/design-system/logotype/aie101-icon-bg.svg" />
     <!-- Design system tokens (@font-face, colors, type, spacing).
          Served statically from public/ so @font-face relative URLs resolve.

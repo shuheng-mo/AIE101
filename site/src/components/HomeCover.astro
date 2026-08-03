@@ -11,10 +11,8 @@ const repo = 'https://github.com/shuheng-mo/AIE101';
   <h1 class="cover-title">
     判断力优先。<br /><span class="latin">Depth</span> over hype.
   </h1>
-  <p class="cover-thesis muted">
-    把中文互联网的 AI 工程叙事，校准回这个行业的前沿。面向有经验的 AI 应用工程师——
-    不追热点，不做入门教程，硬核、克制、直给的技术判断。
-  </p>
+  {/* one line, deliberately — the "what" lives in <WhatThisIs />; this says "for whom" */}
+  <p class="cover-thesis muted">面向有经验的 AI 应用工程师——不追热点，不做入门教程。</p>
   <p class="cover-credit mono muted">由黑犬维护 · 全部代码开源可复现 · 永久免费,无付费墙。</p>
   <div class="cover-cta">
     <a class="btn" href={manifestoHref}>读发刊词 →</a>
@@ -31,7 +29,7 @@ const repo = 'https://github.com/shuheng-mo/AIE101';
   .cover-oss { color: var(--gold); }
   .cover-title { font-size: var(--t-title); margin-bottom: var(--sp-6); }
   .cover-title .latin { color: var(--gold); }
-  .cover-thesis { font-size: var(--t-lead); max-width: 52ch; margin-bottom: var(--sp-4); }
+  .cover-thesis { font-size: var(--t-lead); max-width: 68ch; margin-bottom: var(--sp-4); }
   .cover-credit { font-size: var(--t-sm); letter-spacing: var(--track-mono); margin-bottom: var(--sp-8); }
   .cover-cta { display: flex; gap: var(--sp-3); flex-wrap: wrap; }
 </style>

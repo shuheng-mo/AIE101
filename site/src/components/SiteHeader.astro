@@ -3,6 +3,7 @@
 const repo = 'https://github.com/shuheng-mo/AIE101';
 const path = Astro.url.pathname;
 const links = [
+  { href: '/reports/', label: '季度行业研究报告', base: '/reports' },
   { href: '/roadmap/', label: '路线图', base: '/roadmap' },
   { href: '/about/', label: '关于', base: '/about' },
 ];
@@ -106,7 +107,7 @@ const isActive = (base: string) => (path.startsWith(base) ? 'page' : undefined);
     .nav {
       position: absolute; right: 0; top: calc(100% + 6px);
       flex-direction: column; align-items: flex-start; gap: 0;
-      min-width: 140px;
+      min-width: max-content;
       background: var(--surface-raised, var(--surface));
       border: var(--hair) solid var(--line);
       backdrop-filter: blur(10px);

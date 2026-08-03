@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import HomeCover from '../components/HomeCover.astro';
 import StatStrip from '../components/StatStrip.astro';
 import WhatThisIs from '../components/WhatThisIs.astro';
+import ReportBlock from '../components/ReportBlock.astro';
 import RoadmapBlock from '../components/RoadmapBlock.astro';
 ---
 <BaseLayout title="AIE101">
@@ -11,6 +12,7 @@ import RoadmapBlock from '../components/RoadmapBlock.astro';
   {/* 2 · core intro — what this column is */}
   <StatStrip />
   <WhatThisIs />
-  {/* 3 · roadmap — the ongoing mechanism */}
+  {/* 3 · the two ongoing surfaces — market research, then my own learning */}
+  <ReportBlock />
   <RoadmapBlock />
 </BaseLayout>

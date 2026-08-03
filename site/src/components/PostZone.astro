@@ -1,0 +1,47 @@
+---
+// A labelled zone listing a set of posts — shared by /roadmap/ (sprints) and
+// /reports/ (quarterly reports). The two pages differ only in which tag they
+// filter on and what the rail says, so the markup + styling lives here once.
+import PostCard from './PostCard.astro';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  label: string;
+  latin: string;
+  unit?: string;
+  empty?: string;
+  posts: CollectionEntry<'posts'>[];
+}
+const { label, latin, unit = '期', empty = '首期即将发布，敬请期待。', posts } = Astro.props;
+---
+<section class="zone post-zone">
+  <div class="zone-label">
+    <span class="eyebrow">{label}</span>
+    <span class="latin pz-latin">{latin}</span>
+    {posts.length > 0 && <span class="mono muted pz-count">{posts.length} {unit}</span>}
+  </div>
+  <div class="zone-body">
+    {posts.length > 0 ? (
+      posts.map((p) => (
+        <PostCard
+          href={`/posts/${p.id}/`}
+          title={p.data.title}
+          series={p.data.series}
+          issue={p.data.issue}
+          latin={p.data.latin}
+          date={p.data.date}
+          summary={p.data.summary}
+        />
+      ))
+    ) : (
+      <p class="mono muted pz-empty">{empty}</p>
+    )}
+  </div>
+</section>
+
+<style>
+  .pz-latin { font-size: var(--t-lead); }
+  .pz-count { font-size: var(--t-xs); }
+  .pz-empty { font-size: var(--t-sm); }
+  .post-zone .zone-body :global(.card:first-child) { border-top: 0; padding-top: 0; }
+</style>

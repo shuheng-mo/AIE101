@@ -1,55 +1,19 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PostCard from '../components/PostCard.astro';
-import { getCollection } from 'astro:content';
+import PostZone from '../components/PostZone.astro';
+import { taggedPosts } from '../lib/posts';
 
-// Roadmap sprints are just posts tagged "sprint". Drop a Markdown file with
-// `tags: [sprint]` into src/content/posts/ and it renders below automatically —
-// no code change needed. Newest issue first (falls back to date).
-const sprints = (await getCollection('posts', ({ data }) => !data.draft && data.tags.includes('sprint')))
-  .sort((a, b) => {
-    const ai = a.data.issue, bi = b.data.issue;
-    if (ai !== undefined && bi !== undefined) return bi - ai;
-    return b.data.date.getTime() - a.data.date.getTime();
-  });
+// The learning roadmap: my own technical sprints. Market/JD work lives on
+// /reports/ — this page is only "what I'm learning, in order".
+const sprints = await taggedPosts('sprint');
 ---
-<BaseLayout title="路线图" description="AIE101 路线图 — 每季度一次真实市场与 JD 对标，把该学什么校准回招聘市场的真实要求。">
+<BaseLayout title="路线图" description="AIE101 学习路线图 — 围绕强模型构建可靠智能体系统的技术 sprint。">
   <a class="back-link" href="/">← 返回首页</a>
   <section class="page-head">
     <span class="eyebrow">路线图 · ROADMAP</span>
     <h1>路线图</h1>
-    <p class="lead muted">每季度一次真实市场与 JD 对标。</p>
+    <p class="lead muted">按 sprint 推进的技术学习路线。</p>
   </section>
 
-  <section class="zone sprints">
-    <div class="zone-label">
-      <span class="eyebrow">往期</span>
-      <span class="latin sprints-latin">Sprints</span>
-      {sprints.length > 0 && <span class="mono muted sprints-count">{sprints.length} 期</span>}
-    </div>
-    <div class="zone-body">
-      {sprints.length > 0 ? (
-        sprints.map((p) => (
-          <PostCard
-            href={`/posts/${p.id}/`}
-            title={p.data.title}
-            series={p.data.series}
-            issue={p.data.issue}
-            latin={p.data.latin}
-            date={p.data.date}
-            summary={p.data.summary}
-          />
-        ))
-      ) : (
-        <p class="mono muted sprints-empty">首期即将发布，敬请期待。</p>
-      )}
-    </div>
-  </section>
+  <PostZone label="往期" latin="Sprints" posts={sprints} />
 </BaseLayout>
-
-<style>
-  .sprints-latin { font-size: var(--t-lead); }
-  .sprints-count { font-size: var(--t-xs); }
-  .sprints-empty { font-size: var(--t-sm); }
-  .sprints .zone-body :global(.card:first-child) { border-top: 0; padding-top: 0; }
-</style>

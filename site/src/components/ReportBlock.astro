@@ -1,0 +1,64 @@
+---
+// Quarterly industry report — front-loaded on the homepage (not a teaser link).
+// The column's signature mechanism, shown with substance: what each issue ships,
+// as full-width numbered rows. The learning roadmap is a separate surface
+// (/roadmap/), reachable from the nav.
+const delivers = [
+  ['真实 JD 分析', '抓取当季一手招聘岗位,拆解技能要求的迁移方向。'],
+  ['叙事 vs 现实', '把中文互联网流行的 AI 工程叙事,逐条对齐市场真实定价。'],
+  ['数据 · 方法 · 链接全公开', '可复核、可质疑,用来纠偏认知,而不是贩卖焦虑。'],
+];
+---
+<section class="zone">
+  <div class="zone-label">
+    <span class="eyebrow">季度报告</span>
+    <span class="latin road-latin">Quarterly&nbsp;Report</span>
+    <span class="mono muted road-status">首期即将发布</span>
+  </div>
+
+  <div class="zone-body">
+    <p class="road-lead">
+      每季度一次，抓招聘市场的一手数据做行业深度研究，
+      <strong>把"该学什么"对齐市场的真实定价</strong>。
+    </p>
+
+    <ol class="deliver">
+      {delivers.map(([t, d], i) => (
+        <li class="deliver-row">
+          <span class="deliver-no mono">{String(i + 1).padStart(2, '0')}</span>
+          <span class="deliver-name">{t}</span>
+          <span class="deliver-desc muted">{d}</span>
+        </li>
+      ))}
+    </ol>
+
+    <a href="/reports/" class="road-more">进入季度报告 →</a>
+  </div>
+</section>
+
+<style>
+  .road-latin { font-size: var(--t-lead); }
+  .road-status { font-size: var(--t-xs); margin-top: var(--sp-1); }
+  .road-lead { font-size: var(--t-lead); max-width: 76ch; margin: 0 0 var(--sp-8); }
+
+  .deliver { list-style: none; margin: 0 0 var(--sp-8); padding: 0; }
+  .deliver-row {
+    display: grid;
+    grid-template-columns: 40px minmax(140px, 220px) 1fr;
+    gap: var(--sp-5);
+    align-items: baseline;
+    padding: var(--sp-5) 0;
+    border-top: var(--hair) solid var(--line);
+  }
+  .deliver-row:last-child { border-bottom: var(--hair) solid var(--line); }
+  .deliver-no { color: var(--gold); font-size: var(--t-sm); letter-spacing: var(--track-mono); }
+  .deliver-name { font-weight: var(--w-bold); color: var(--text-strong); }
+  .deliver-desc { font-size: var(--t-sm); line-height: var(--lh-body); }
+
+  .road-more { font-size: var(--t-sm); }
+
+  @media (max-width: 640px) {
+    .deliver-row { grid-template-columns: 32px 1fr; row-gap: var(--sp-2); }
+    .deliver-desc { grid-column: 2; }
+  }
+</style>

@@ -1,13 +1,7 @@
 ---
-// Roadmap — front-loaded on the homepage (not a teaser link). The column's
-// signature mechanism, shown with substance: what each issue ships (full-width
-// numbered rows, echoing the reference site's curriculum rows) + the judgment
-// principle as a gold callout.
-const delivers = [
-  ['真实 JD 分析', '抓取当季一手招聘岗位,拆解技能要求的迁移方向。'],
-  ['路线图 vs 现实', '把"该学什么"的路线图,逐条对齐市场真实定价。'],
-  ['数据 · 方法 · 链接全公开', '可复核、可质疑,用来纠偏认知,而不是贩卖焦虑。'],
-];
+// Learning roadmap — the homepage counterpart to <ReportBlock />. The report is
+// the outward-facing market research; this is what I'm actually learning, in
+// order, shipped as sprints. Own description, own entry link.
 ---
 <section class="zone">
   <div class="zone-label">
@@ -18,23 +12,7 @@ const delivers = [
 
   <div class="zone-body">
     <p class="road-lead">
-      AIE101 的招牌机制：与其依赖"靠谱师傅传授不传之秘"，不如把该学什么的路线图，
-      <strong>每季度一次,对齐招聘市场的真实要求</strong>。
-    </p>
-
-    <ol class="deliver">
-      {delivers.map(([t, d], i) => (
-        <li class="deliver-row">
-          <span class="deliver-no mono">{String(i + 1).padStart(2, '0')}</span>
-          <span class="deliver-name">{t}</span>
-          <span class="deliver-desc muted">{d}</span>
-        </li>
-      ))}
-    </ol>
-
-    <p class="road-principle">
-      <span class="eyebrow gold">判断原则</span>
-      依附于模型缺陷的技能一定会死，管理工程复杂性的系统工程技能会活。
+      我自己的技术学习路线，按 sprint 推进：<strong>每一期的目标、产出与代码全部公开</strong>。
     </p>
 
     <a href="/roadmap/" class="road-more">进入路线图 →</a>
@@ -44,35 +22,6 @@ const delivers = [
 <style>
   .road-latin { font-size: var(--t-lead); }
   .road-status { font-size: var(--t-xs); margin-top: var(--sp-1); }
-  .road-lead { font-size: var(--t-lead); max-width: 60ch; margin: 0 0 var(--sp-8); }
-
-  .deliver { list-style: none; margin: 0 0 var(--sp-8); padding: 0; }
-  .deliver-row {
-    display: grid;
-    grid-template-columns: 40px minmax(140px, 220px) 1fr;
-    gap: var(--sp-5);
-    align-items: baseline;
-    padding: var(--sp-5) 0;
-    border-top: var(--hair) solid var(--line);
-  }
-  .deliver-row:last-child { border-bottom: var(--hair) solid var(--line); }
-  .deliver-no { color: var(--gold); font-size: var(--t-sm); letter-spacing: var(--track-mono); }
-  .deliver-name { font-weight: var(--w-bold); color: var(--text-strong); }
-  .deliver-desc { font-size: var(--t-sm); line-height: var(--lh-body); }
-
-  .road-principle {
-    border-left: 2px solid var(--line-gold);
-    padding: var(--sp-1) 0 var(--sp-1) var(--sp-5);
-    margin: 0 0 var(--sp-8);
-    max-width: 64ch;
-    color: var(--text-body);
-  }
-  .road-principle .eyebrow { display: block; margin-bottom: var(--sp-2); }
-
+  .road-lead { font-size: var(--t-lead); max-width: 76ch; margin: 0 0 var(--sp-6); }
   .road-more { font-size: var(--t-sm); }
-
-  @media (max-width: 640px) {
-    .deliver-row { grid-template-columns: 32px 1fr; row-gap: var(--sp-2); }
-    .deliver-desc { grid-column: 2; }
-  }
 </style>
