@@ -1,0 +1,105 @@
+---
+// Article comments — Twikoo. Both halves are self-hosted: the frontend bundle
+// sits in public/vendor/ (same reasoning as the self-hosted fonts — no runtime
+// third-party domain, and mainland CDN reachability is not a gamble), and the
+// backend is a separate Vercel project (`my-twikoo`) backed by its own MongoDB
+// Atlas cluster. Comment data lives there, NOT in this repo and NOT in the
+// site's Upstash store.
+//
+// The bundle is ~267KB gzipped, which is a lot for a site that is otherwise
+// zero-JS — so it is only fetched once the reader actually scrolls near the
+// comment area. Every failure path degrades to a one-line notice; reading the
+// article is never blocked.
+import '../styles/twikoo-grape.css';
+
+// A public endpoint, not a secret. The env override exists so a preview build
+// can point at a different backend; the literal fallback keeps a build from
+// silently emitting `undefined` when the variable is simply unset.
+const envId = import.meta.env.PUBLIC_TWIKOO_ENV_ID ?? 'https://my-twikoo-bay.vercel.app/';
+const script = '/vendor/twikoo-1.7.15.all.min.js';
+---
+<section class="comments" aria-label="评论">
+  <span class="eyebrow comments-title">评论 · COMMENTS</span>
+  <div id="twikoo" data-twikoo-env={envId} data-twikoo-src={script}></div>
+  <p class="comments-hint mono muted" hidden data-twikoo-hint>
+    评论服务暂时不可用，稍后再试。
+  </p>
+</section>
+
+<style>
+  .comments { padding: var(--sp-12) 0 var(--sp-8); }
+  .comments-title { display: block; margin-bottom: var(--sp-6); }
+  .comments-hint { font-size: var(--t-sm); margin: 0; }
+</style>
+
+<script>
+  // Lazy-load Twikoo on approach. Same injection shape as SearchDialog's
+  // ensurePagefind(), with an IntersectionObserver as the trigger instead of a
+  // click.
+  const mount = document.getElementById('twikoo');
+  const hint = document.querySelector<HTMLElement>('[data-twikoo-hint]');
+  const envId = mount?.dataset.twikooEnv;
+  const src = mount?.dataset.twikooSrc;
+
+  if (mount && envId && src) {
+    const fail = () => {
+      mount.hidden = true;
+      if (hint) hint.hidden = false;
+    };
+    let started = false;
+
+    const load = () => {
+      if (started) return;
+      started = true;
+
+      // Health-probe the backend ourselves. twikoo.init() RESOLVES even when the
+      // endpoint is unreachable — it just paints an empty 「没有评论」 box, which
+      // reads exactly like a healthy article nobody has commented on yet. Without
+      // this probe a dead backend is invisible. GET_CONFIG is the same call init
+      // makes first, so this costs one small round trip and warms the connection.
+      const healthy = fetch(envId, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ event: 'GET_CONFIG' }),
+      })
+        .then((r) => (r.ok ? r.json() : Promise.reject(new Error('http'))))
+        .then((d) => {
+          if (!d || d.code !== 0) throw new Error('backend');
+        });
+
+      const loaded = new Promise<void>((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = src;
+        s.onload = () => resolve();
+        s.onerror = () => reject(new Error('script'));
+        document.body.appendChild(s);
+      });
+
+      // Probe and download run concurrently; init only fires if both are good.
+      Promise.all([healthy, loaded])
+        .then(() =>
+          // @ts-expect-error — injected global from the twikoo bundle
+          window.twikoo.init({
+            envId,
+            el: '#twikoo',
+            // Pin the thread to the pathname: the default would let ?utm=… or a
+            // #anchor fork one article's comments into separate threads.
+            path: location.pathname,
+            lang: 'zh-CN',
+          })
+        )
+        .catch(fail);
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          observer.disconnect();
+          load();
+        }
+      },
+      { rootMargin: '400px 0px' }
+    );
+    observer.observe(mount);
+  }
+</script>

@@ -1,0 +1,368 @@
+/* ============================================================
+   Twikoo → Grape.
+
+   Twikoo 1.7.x ships Element UI with every colour hard-coded and NO
+   prefers-color-scheme block and NO theme custom-properties of its own
+   (verified against dist/twikoo.all.min.js): primary #409EFF, nine
+   `background:#FFF`, borders #EBEEF5, radii 4/5/8/20/50px. Dropped onto this
+   page untouched it is a light blue rounded widget on a dark violet column —
+   a brand regression, not a style nit (AGENTS.md: single-family Grape violet,
+   never jump to blue, --radius: 0).
+
+   Twikoo injects its DOM at runtime, so Astro's scoped <style> cannot reach it;
+   this is a plain global stylesheet imported by Comments.astro. Every selector
+   is anchored under #twikoo so nothing leaks into the rest of the site.
+   ============================================================ */
+
+/* --- base: inherit the page's ink and type --- */
+#twikoo {
+  color: var(--text-body);
+  font-family: var(--font-cjk);
+  font-size: var(--t-sm);
+}
+
+/* Right angles, everywhere. Blunt on purpose — Element scatters radii across
+   buttons, inputs, tags, pagers and a 50% avatar, and the brand allows none. */
+#twikoo,
+#twikoo * {
+  border-radius: var(--radius) !important;
+}
+
+/* --- containers: hairlines and the page's own surfaces, no white cards --- */
+#twikoo .tk-comments-container,
+#twikoo .tk-comments,
+#twikoo .tk-panel,
+#twikoo .tk-main {
+  background: transparent;
+}
+
+#twikoo .tk-comment {
+  border-bottom: var(--hair) solid var(--line-soft);
+  padding-bottom: var(--sp-4);
+}
+
+#twikoo .tk-replies {
+  border-left: var(--hair) solid var(--line);
+  padding-left: var(--sp-5);
+}
+
+/* --- counts / section labels: mono, in the eyebrow register --- */
+#twikoo .tk-comments-count,
+#twikoo .tk-comments-title,
+#twikoo .tk-panel-title,
+#twikoo .tk-login-title {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  letter-spacing: var(--track-mono);
+  color: var(--text-muted);
+}
+
+#twikoo .tk-comments-no,
+#twikoo .tk-comments-error,
+#twikoo .tk-error-message {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  color: var(--text-muted);
+}
+
+/* --- identity line --- */
+#twikoo .tk-nick-link,
+#twikoo .tk-nick-link:hover {
+  color: var(--text-strong);
+  font-weight: var(--w-semi);
+  border-bottom: 0;
+}
+
+#twikoo .tk-extras,
+#twikoo .tk-extra,
+#twikoo .tk-extra-text {
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  letter-spacing: var(--track-mono);
+  color: var(--text-muted);
+}
+
+#twikoo .tk-avatar,
+#twikoo .tk-avatar-img {
+  border: var(--hair) solid var(--line);
+  /* Element paints its placeholder avatar (and the SVG inside it) #C0C4CC —
+     a hue-220 grey-blue, the last blue leak in the block. Icons inherit
+     currentColor, so recolouring the container is enough. */
+  color: var(--text-muted);
+}
+
+/* Tags: Twikoo colour-codes 博主 / 访客 etc. with a blue/green/red/yellow set.
+   Collapse the whole set into the Grape family — gold for the author, violet
+   hairline for everything else. */
+#twikoo .tk-tag {
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  letter-spacing: var(--track-mono);
+  padding: 1px var(--sp-2);
+  border: var(--hair) solid var(--line);
+  background: transparent;
+  color: var(--text-muted);
+}
+#twikoo .tk-tag-green,
+#twikoo .tk-tag-yellow {
+  border-color: var(--line-gold);
+  color: var(--gold);
+}
+#twikoo .tk-tag-blue,
+#twikoo .tk-tag-red {
+  border-color: var(--border-strong);
+  color: var(--text-accent);
+}
+
+/* --- comment body: reuse the site's prose conventions --- */
+#twikoo .tk-content {
+  color: var(--text-body);
+  font-size: var(--t-sm);
+  line-height: var(--lh-body);
+}
+#twikoo .tk-content a {
+  color: var(--text-accent);
+  border-bottom: var(--hair) solid var(--line-gold);
+}
+#twikoo .tk-content a:hover { color: var(--gold); }
+#twikoo .tk-content pre {
+  background: var(--grape-1000);
+  border: var(--hair) solid var(--line);
+  border-left: 2px solid var(--line-gold);
+  padding: var(--sp-4) var(--sp-5);
+  color: var(--text-body);
+}
+#twikoo .tk-content :not(pre) > code {
+  background: var(--surface);
+  border: var(--hair) solid var(--line);
+  padding: 0.1em 0.4em;
+  color: var(--text-accent);
+}
+#twikoo .tk-content blockquote {
+  border-left: 2px solid var(--line-gold);
+  padding-left: var(--sp-4);
+  margin: var(--sp-4) 0;
+  color: var(--text-muted);
+}
+#twikoo .tk-content-expand,
+#twikoo .tk-replies-expand,
+#twikoo .tk-expand,
+#twikoo .tk-expand-wrap {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  color: var(--text-muted);
+  background: transparent;
+}
+#twikoo .tk-content-expand:hover,
+#twikoo .tk-replies-expand:hover,
+#twikoo .tk-expand:hover { color: var(--gold); }
+
+/* --- per-comment actions (reply / like) --- */
+#twikoo .tk-action,
+#twikoo .tk-action-link,
+#twikoo .tk-action-count {
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  color: var(--text-muted);
+  border-bottom: 0;
+}
+#twikoo .tk-action-link:hover,
+#twikoo .tk-action:hover { color: var(--gold); }
+#twikoo .tk-action-icon { color: inherit; }
+#twikoo .tk-liked,
+#twikoo .tk-liked .tk-action-icon,
+#twikoo .tk-liked .tk-action-count { color: var(--gold); }
+#twikoo .tk-disliked { color: var(--text-muted); }
+
+/* --- sort control --- */
+#twikoo .tk-comments-sort,
+#twikoo .tk-sort-item {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  color: var(--text-muted);
+}
+#twikoo .tk-sort-item:hover,
+#twikoo .tk-sort-item.active { color: var(--gold); }
+
+/* --- form controls: Element's white inputs are the loudest offender --- */
+#twikoo .el-input__inner,
+#twikoo .el-textarea__inner,
+#twikoo .tk-input .el-input__inner,
+#twikoo .tk-meta-input .el-input__inner {
+  background: var(--bg-void);
+  border: var(--hair) solid var(--line);
+  color: var(--text-strong);
+  font-family: var(--font-cjk);
+  font-size: var(--t-sm);
+}
+#twikoo .el-input__inner::placeholder,
+#twikoo .el-textarea__inner::placeholder {
+  color: var(--text-muted);
+}
+#twikoo .el-input__inner:focus,
+#twikoo .el-textarea__inner:focus {
+  border-color: var(--line-gold);
+  outline: none;
+}
+#twikoo .el-input__count,
+#twikoo .el-input__count-inner {
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+}
+#twikoo .el-input__icon,
+#twikoo .el-input__prefix,
+#twikoo .el-input__suffix { color: var(--text-muted); }
+
+#twikoo .tk-preview-container {
+  background: var(--surface);
+  border: var(--hair) solid var(--line);
+  padding: var(--sp-4);
+}
+
+/* login / password panel (admin sign-in renders inline in the comment block) */
+#twikoo .tk-login,
+#twikoo .tk-password {
+  background: transparent;
+  color: var(--text-body);
+}
+
+/* --- buttons: align with site.css `.btn` --- */
+/* Keep this selector a single class deep: `#twikoo .tk-submit .el-button` would
+   out-specify the --primary rule below and swallow the send button's gold. */
+#twikoo .el-button {
+  font-family: var(--font-mono);
+  font-size: var(--t-sm);
+  letter-spacing: var(--track-mono);
+  background: color-mix(in srgb, var(--surface) 40%, transparent);
+  border: var(--hair) solid var(--line);
+  color: var(--text-body);
+  transition: color .18s ease, border-color .18s ease, background .18s ease;
+}
+#twikoo .el-button:hover,
+#twikoo .el-button:focus {
+  background: color-mix(in srgb, var(--surface) 60%, transparent);
+  border-color: var(--line-gold);
+  color: var(--gold);
+}
+/* the submit CTA — the only filled control in the block */
+#twikoo .el-button--primary,
+#twikoo .el-button--success {
+  background: var(--gold-deep);
+  border-color: var(--gold-deep);
+  color: var(--bg-void);
+  font-weight: var(--w-semi);
+}
+#twikoo .el-button--primary:hover,
+#twikoo .el-button--primary:focus,
+#twikoo .el-button--success:hover,
+#twikoo .el-button--success:focus {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--bg-void);
+}
+/* 发送 ships disabled until there is text — don't let it sit there as a solid
+   gold call-to-action you cannot press. */
+#twikoo .el-button.is-disabled,
+#twikoo .el-button.is-disabled:hover {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#twikoo .el-button--text {
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-muted);
+}
+#twikoo .el-button--text:hover { color: var(--gold); background: transparent; }
+#twikoo .el-button--info,
+#twikoo .el-button--warning,
+#twikoo .el-button--danger {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--text-body);
+}
+
+/* action icons in the editor toolbar (emoji / image / preview) */
+#twikoo .tk-icon,
+#twikoo .tk-submit-action-icon {
+  color: var(--text-muted);
+}
+#twikoo .tk-icon:hover,
+#twikoo .tk-submit-action-icon:hover { color: var(--gold); }
+
+/* the emoji picker panel — Twikoo renders OwO's own markup, not a .tk-* class */
+#twikoo .tk-owo-emotion,
+#twikoo .OwO .OwO-body,
+#twikoo .OwO .OwO-bar,
+#twikoo .tk-input-image {
+  background: var(--surface);
+  border: var(--hair) solid var(--line);
+  color: var(--text-body);
+}
+#twikoo .OwO .OwO-bar .OwO-packages li.OwO-package-active {
+  background: var(--surface-raised);
+  color: var(--gold);
+}
+
+/* --- pagination --- */
+#twikoo .tk-pagination,
+#twikoo .tk-pagination-pagers,
+#twikoo .tk-pagination-options {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  color: var(--text-muted);
+}
+#twikoo .tk-pagination-pager {
+  border: var(--hair) solid var(--line);
+  padding: 2px var(--sp-2);
+  color: var(--text-body);
+}
+#twikoo .tk-pagination-pager:hover,
+#twikoo .tk-pagination-pager.active {
+  border-color: var(--line-gold);
+  color: var(--gold);
+}
+
+/* --- loading: Element's mask is opaque white; it would strobe on the dark
+       column between page loads --- */
+#twikoo .el-loading-mask {
+  background: color-mix(in srgb, var(--bg-base) 70%, transparent);
+}
+#twikoo .el-loading-spinner .path { stroke: var(--gold); }
+#twikoo .el-loading-text { color: var(--text-muted); font-family: var(--font-mono); }
+
+/* --- footer / powered-by --- */
+#twikoo .tk-footer {
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  color: var(--text-muted);
+}
+#twikoo .tk-footer a {
+  color: var(--text-muted);
+  border-bottom: 0;
+}
+#twikoo .tk-footer a:hover { color: var(--gold); }
+
+/* --- admin panel: not reader-facing, but it opens inline on this page, so at
+       least keep it legible rather than white-on-dark.
+
+       NEVER give `.tk-admin-container` a background. Twikoo keeps it mounted at
+       all times as a full-size (960x384) position:absolute, pointer-events:none
+       overlay — only the inner `.tk-admin` is visibility:hidden until opened.
+       Painting the container drops an opaque sheet over the entire widget, and
+       because it is click-through, hit-testing still reports the elements
+       underneath, so it looks like a paint bug rather than an overlay. --- */
+#twikoo .tk-admin {
+  background: color-mix(in srgb, var(--bg-void) 88%, transparent);
+}
+#twikoo .tk-admin-config-group,
+#twikoo .tk-admin-comment-item {
+  background: var(--surface);
+  border: var(--hair) solid var(--line);
+  color: var(--text-body);
+}
+#twikoo .tk-admin-config-title,
+#twikoo .tk-admin-config-group-title { color: var(--text-strong); }
+#twikoo .tk-admin-config-desc { color: var(--text-muted); font-size: var(--t-xs); }

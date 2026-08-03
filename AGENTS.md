@@ -51,10 +51,39 @@ The `@font-face` `url("../fonts/...")` paths in `tokens/fonts.css` resolve relat
 
 Custom-property resolution is order-independent, so (1) served + (2) bundled coexist fine.
 
+A fourth case exists for third-party widgets that inject DOM at runtime, where Astro's scoped
+`<style>` cannot reach: `site/src/styles/twikoo-grape.css`, a plain global sheet imported by the
+component that owns the widget, with every selector anchored under the widget's root id.
+
+### Comments (Twikoo) — the data lives outside this repo
+
+Article comments are Twikoo, and **both halves are self-hosted**:
+
+- **Frontend**: `site/public/vendor/twikoo-<version>.all.min.js`, committed (~1MB). Version in the
+  filename — upgrading means dropping in a new file and bumping the reference in
+  `Comments.astro`, which also busts caches for free. Self-hosted for the same reason as the
+  fonts: no runtime third-party domain, and mainland CDN reachability is not left to chance.
+  It is ~267KB gzipped, so `Comments.astro` only fetches it once an `IntersectionObserver` says
+  the reader is near the comment area — do not turn this into an eager `<script src>`.
+- **Backend**: a *separate* Vercel project, `my-twikoo` (`prj_XnGGi2h4sFs4DVb1BY7hB9pghiNV`),
+  built from the private repo `shuheng-mo/my-twikoo`, backed by its **own MongoDB Atlas cluster**
+  via that project's `MONGODB_URI`. **Comment data is not in this repo and not in the site's
+  Upstash store** — the admin entry point is the gear icon Twikoo renders in its own footer.
+  If comments ever go blank, check that backend first: a free Atlas cluster has already been
+  reclaimed once for inactivity (Dec 2025 → Jul 2026), which kills every event at connect time
+  while the Vercel function itself still reports READY.
+
+`PUBLIC_TWIKOO_ENV_ID` (in `.env.example`) overrides the endpoint for preview builds; it is a
+public URL inlined into static HTML, **not** a secret. Every failure path — script 404, init
+throw, rejected promise — degrades to a one-line notice, never a blocked article.
+
 ### Content pipeline
 
-- Articles are Astro content-collection entries: `site/src/content/posts/*.md`, schema in `site/src/content.config.ts` (Astro 5 `glob()` loader). Frontmatter carries engineering-flavored metadata (`series`, `issue`, `latin`) that the templates render as brand texture (e.g. gold `#6`).
-- **Obsidian vault is the single source of truth for article content.** Final drafts are *manually copied* into `site/src/content/posts/`. Do NOT set up a symlink or live-sync between the vault and this repo (avoids two systems watching one file). A future `tools/content-sync/` script may automate the copy + Obsidian `[[link]]` conversion.
+- Articles are Astro content-collection entries: `site/src/content/posts/**/*.md`, schema in `site/src/content.config.ts` (Astro 5 `glob()` loader). Frontmatter carries engineering-flavored metadata (`series`, `issue`, `latin`) that the templates render as brand texture (e.g. gold `#6`).
+- **Routing is by tag, not by directory**: `tags: [sprint]` → `/roadmap/` (the learning roadmap), `tags: [report]` → `/reports/` (quarterly JD analysis + industry research). Both lists build themselves via `taggedPosts()` in `site/src/lib/posts.ts` — adding an article needs no code change. A tag typo is *not* an error; the article just appears in neither list.
+- **One directory per article — `posts/<slug>/index.md` with its images alongside**, referenced relatively (`![](./diagram.png)`). Astro then optimizes them (webp, hashed, width/height injected) and **fails the build on a broken path**. The older flat `posts/<slug>.md` resolves to the same URL and still works, but new articles use the directory form. Do not put article images in `public/` — that skips optimization and turns a typo into a silent 404.
+- `cover` (optional, `image()`-validated) feeds the **social/OG card only** — it is not rendered in the article body. Without it, sharing falls back to `site/public/og-default.png`. OG/Twitter meta live in `BaseLayout.astro`; `Astro.site` must stay set or the absolute URLs they emit break.
+- **Obsidian vault is the single source of truth for article content.** Final drafts are copied in by **`tools/content-sync/sync.py`** (stdlib-only Python; see its README), which converts `![[embeds]]`, `[[links]]` and `cover:` wikilinks, and copies attachments. Run it with `--dry-run` first, then `npm run build`. Do NOT set up a symlink or live-sync between the vault and this repo (avoids two systems watching one file).
 
 ## Brand design system — non-negotiable rules
 

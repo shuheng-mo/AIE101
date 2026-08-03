@@ -1,0 +1,19 @@
+# gitleaks 配置 —— 被 .git/hooks/pre-commit 的 `gitleaks git --staged` 自动读取。
+#
+# 只做一件事：扩展官方默认规则集，并把 vendored 的第三方产物排除在外。
+# 默认规则一条不减，仓库自己写的代码照扫。
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = """
+site/public/vendor/ 下是原封不动的 npm 产物（如 twikoo-*.all.min.js）。
+压缩后的 JS 里形如 `t.LANG_HEADER_KEY=<短 token>` 的标识符会命中 generic-api-key
+规则（实测熵值 3.58，远低于真实密钥），属于误报。这些文件不由本仓库编写，
+也不可能承载我们的密钥——真正的运行时密钥只存在于 .env.local 和 Vercel 环境变量面板。
+
+注意：这里放行的是「路径」而不是「某条指纹」，因为升级 twikoo 会让文件名里的
+版本号变化，指纹随之失效。
+"""
+paths = ['''^site/public/vendor/''']
