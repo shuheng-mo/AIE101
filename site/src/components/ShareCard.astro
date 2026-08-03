@@ -1,0 +1,240 @@
+---
+// Share control for an article: a trigger button that opens a small card with
+// the canonical link (copyable) and jump-offs to 微博 / X.
+//
+// The channel links are plain <a href> built at BUILD time — share intents are
+// just URLs, so nothing here needs JS except the clipboard write. The card
+// itself is a native <dialog>, reusing the backdrop / click-outside pattern
+// already proven in SearchDialog.astro (Esc handling comes free).
+//
+// Design-system: line-art SVG icons only (never emoji), right angles, 1px
+// hairlines, JetBrains Mono for the URL, gold reserved for the copied state.
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+
+// Absolute URL — a share intent pointing at a relative path is worthless.
+// Same construction as BaseLayout.astro's canonical/OG URLs.
+const url = new URL(Astro.url.pathname, Astro.site).href;
+
+const channels = [
+  {
+    name: '微博',
+    href: `https://service.weibo.com/share/share.php?url=${encodeURIComponent(url)}&title=${encodeURIComponent(`${title} — AIE101`)}`,
+  },
+  {
+    name: 'X',
+    href: `https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title)}`,
+  },
+];
+---
+<button type="button" class="share-trigger mono" data-share-open aria-haspopup="dialog">
+  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+    <circle cx="18" cy="5" r="2.6" />
+    <circle cx="6" cy="12" r="2.6" />
+    <circle cx="18" cy="19" r="2.6" />
+    <line x1="8.4" y1="10.6" x2="15.6" y2="6.4" />
+    <line x1="8.4" y1="13.4" x2="15.6" y2="17.6" />
+  </svg>
+  <span class="txt">分享</span>
+</button>
+
+<dialog class="share-dialog" data-share-dialog aria-label="分享本文">
+  <div class="share-head">
+    <span class="eyebrow">分享本文 · SHARE</span>
+    <button type="button" class="share-close" aria-label="关闭分享" data-share-close>
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <line x1="6" y1="6" x2="18" y2="18" /><line x1="18" y1="6" x2="6" y2="18" />
+      </svg>
+    </button>
+  </div>
+
+  <div class="share-channels">
+    {channels.map((c) => (
+      <a class="share-channel mono" href={c.href} target="_blank" rel="noopener noreferrer">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <line x1="7" y1="17" x2="17" y2="7" /><polyline points="8 7 17 7 17 16" />
+        </svg>
+        {c.name}
+      </a>
+    ))}
+  </div>
+
+  <div class="rule"></div>
+
+  <p class="share-url mono" data-share-url>{url}</p>
+
+  <button type="button" class="share-copy mono" data-share-copy>
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+      <rect x="9" y="9" width="12" height="12" /><polyline points="5 15 3 15 3 3 15 3 15 5" />
+    </svg>
+    <span class="txt" data-share-copy-label>复制链接</span>
+  </button>
+  <p class="share-status" data-share-status aria-live="polite"></p>
+</dialog>
+
+<style>
+  /* --- trigger: shaped to match PostStats' like button so the pair reads as
+         one control group at the article foot --- */
+  .share-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-3);
+    padding: var(--sp-4) var(--sp-8);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);   /* right angles — no candy corners */
+    background: transparent;
+    color: var(--text-body);
+    font-size: var(--t-body);
+    line-height: 1;
+    cursor: pointer;
+    transition: color .15s ease, border-color .15s ease;
+  }
+  .share-trigger .ico { width: 1.3em; height: 1.3em; }
+  .share-trigger .txt { color: var(--text-muted); font-size: var(--t-sm); }
+  .share-trigger:hover { color: var(--text-strong); border-color: var(--border-strong); }
+  .share-trigger:hover .txt { color: var(--text-body); }
+
+  /* --- the card --- */
+  .share-dialog {
+    margin: auto;
+    width: min(420px, 92vw);
+    background: var(--bg-base);
+    color: var(--text-body);
+    border: var(--hair) solid var(--line);
+    border-radius: var(--radius);
+    padding: var(--sp-5) var(--sp-6) var(--sp-6);
+  }
+  .share-dialog::backdrop {
+    background: color-mix(in srgb, var(--bg-void) 72%, transparent);
+    backdrop-filter: blur(3px);
+  }
+
+  .share-head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: var(--sp-5);
+  }
+  .share-close {
+    display: inline-flex; background: none; border: 0;
+    color: var(--text-muted); cursor: pointer; padding: 4px;
+  }
+  .share-close:hover { color: var(--gold); }
+
+  /* --- channel jump-offs: mono label + generic ↗, never a platform logo
+         (restraint over decoration) --- */
+  .share-channels { display: flex; gap: var(--sp-3); margin-bottom: var(--sp-5); }
+  .share-channel {
+    display: inline-flex; align-items: center; gap: var(--sp-2);
+    flex: 1;
+    justify-content: center;
+    padding: var(--sp-3) var(--sp-4);
+    font-size: var(--t-sm);
+    color: var(--text-body);
+    border: var(--hair) solid var(--line);   /* overrides the global `a` underline */
+    border-radius: var(--radius);
+    transition: color .15s ease, border-color .15s ease;
+  }
+  .share-channel .ico { width: 1em; height: 1em; opacity: 0.8; }
+  .share-channel:hover { color: var(--gold); border-color: var(--line-gold); }
+
+  /* --- the link itself: `user-select: all` makes one click grab the whole URL,
+         which is also the manual fallback when clipboard access is denied --- */
+  .share-url {
+    margin: var(--sp-5) 0;
+    padding: var(--sp-3) var(--sp-4);
+    background: var(--bg-void);
+    border: var(--hair) solid var(--line);
+    color: var(--text-accent);
+    font-size: var(--t-xs);
+    line-height: 1.6;
+    word-break: break-all;
+    user-select: all;
+  }
+
+  .share-copy {
+    display: flex; align-items: center; justify-content: center;
+    gap: var(--sp-2);
+    width: 100%;
+    padding: var(--sp-3) var(--sp-5);
+    border: var(--hair) solid var(--line-gold);
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--surface) 40%, transparent);
+    color: var(--text-strong);
+    font-size: var(--t-sm);
+    line-height: 1;
+    cursor: pointer;
+    transition: color .15s ease, border-color .15s ease, background-color .15s ease;
+  }
+  .share-copy .ico { width: 1.1em; height: 1.1em; }
+  .share-copy:hover { color: var(--gold); border-color: var(--gold); }
+
+  /* copied — the one place gold fills in here */
+  .share-copy.is-copied {
+    color: var(--gold);
+    border-color: var(--gold);
+    background: rgba(231, 182, 75, 0.06);
+  }
+
+  .share-status {
+    margin: var(--sp-2) 0 0;
+    min-height: 1.2em;
+    font-family: var(--font-mono);
+    font-size: var(--t-micro);
+    color: var(--text-muted);
+    text-align: center;
+  }
+
+  @media (max-width: 480px) {
+    .share-channels { flex-direction: column; }
+  }
+</style>
+
+<script>
+  // Only the copy button needs JS — the 微博 / X links are static hrefs.
+  const dialog = document.querySelector<HTMLDialogElement>('[data-share-dialog]');
+  const copyBtn = document.querySelector<HTMLButtonElement>('[data-share-copy]');
+  const copyLabel = document.querySelector<HTMLElement>('[data-share-copy-label]');
+  const urlEl = document.querySelector<HTMLElement>('[data-share-url]');
+  const statusEl = document.querySelector<HTMLElement>('[data-share-status]');
+
+  if (dialog) {
+    document.querySelector('[data-share-open]')?.addEventListener('click', () => dialog.showModal());
+    dialog.querySelector('[data-share-close]')?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+
+    let resetTimer = 0;
+    const flash = (label: string, note: string, ok: boolean) => {
+      if (copyLabel) copyLabel.textContent = label;
+      if (statusEl) statusEl.textContent = note;
+      copyBtn?.classList.toggle('is-copied', ok);
+      clearTimeout(resetTimer);
+      resetTimer = window.setTimeout(() => {
+        if (copyLabel) copyLabel.textContent = '复制链接';
+        if (statusEl) statusEl.textContent = '';
+        copyBtn?.classList.remove('is-copied');
+      }, 1600);
+    };
+
+    // navigator.clipboard needs a secure context; over plain http (or when the
+    // permission is denied) fall back to selecting the URL so it can still be
+    // copied by hand — never dead-end the reader.
+    const selectManually = () => {
+      if (urlEl) getSelection()?.selectAllChildren(urlEl);
+      flash('复制链接', '已选中链接，请手动复制', false);
+    };
+
+    copyBtn?.addEventListener('click', () => {
+      const url = urlEl?.textContent?.trim();
+      if (!url) return;
+      if (!navigator.clipboard) {
+        selectManually();
+        return;
+      }
+      navigator.clipboard
+        .writeText(url)
+        .then(() => flash('已复制', '', true))
+        .catch(selectManually);
+    });
+  }
+</script>
