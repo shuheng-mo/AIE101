@@ -115,6 +115,19 @@ pre {
 }
 pre code { background: none; border: 0; padding: 0; color: inherit; }
 
+/* --- images: charts are exported at 2000-3000px wide and would otherwise blow
+       the column out horizontally. Astro injects intrinsic width/height on every
+       optimised image, so `height: auto` is required or they scale distorted. --- */
+img {
+  max-width: 100%;
+  height: auto;
+}
+.prose img {
+  display: block;
+  margin: var(--sp-8) 0;
+  border: var(--hair) solid var(--line);
+}
+
 blockquote {
   margin: var(--sp-6) 0;
   padding: var(--sp-2) 0 var(--sp-2) var(--sp-5);
