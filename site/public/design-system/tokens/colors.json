@@ -90,5 +90,32 @@
   "gradients": {
     "grad-cover": "radial-gradient(130% 90% at 85% 0%, #3a1f70 0%, rgba(58,31,112,0) 55%), linear-gradient(155deg, #22123f 0%, #150c26 100%)",
     "grad-panel": "radial-gradient(140% 120% at 30% 0%, #2c1852 0%, rgba(44,24,82,0) 60%), linear-gradient(160deg, #1b0f33 0%, #120a24 100%)"
+  },
+  "light-theme": {
+    "$note": "Semantic-alias overrides applied under :root[data-theme=\"light\"]. The ramp is untouched; ink reuses ramp stops. HSL computed from hex.",
+    "surfaces": {
+      "bg-void": { "hex": "#faf8fe", "hsl": "H260 S75 L98" },
+      "bg-base": { "hex": "#f4f1fb", "hsl": "H258 S56 L96" },
+      "surface": { "hex": "#eae4f9", "hsl": "H257 S64 L94" },
+      "surface-raised": { "hex": "#ddd2f3", "hsl": "H260 S58 L89" }
+    },
+    "semantic": {
+      "border-strong": "grape-400",
+      "text-strong": "grape-950",
+      "text-body": "grape-700",
+      "text-muted": "grape-400",
+      "text-accent": "grape-500",
+      "gold": "gold-deep",
+      "text-gold": "gold-deep"
+    },
+    "hairlines": {
+      "line": "rgba(27,15,51,0.16)",
+      "line-soft": "rgba(27,15,51,0.08)",
+      "line-gold": "rgba(200,149,43,0.55)"
+    },
+    "gradients": {
+      "grad-cover": "radial-gradient(130% 90% at 85% 0%, #e2d6ff 0%, rgba(226,214,255,0) 55%), linear-gradient(155deg, #faf8fe 0%, #ece6fa 100%)",
+      "grad-panel": "radial-gradient(140% 120% at 30% 0%, #eae4f9 0%, rgba(234,228,249,0) 60%), linear-gradient(160deg, #f4f1fb 0%, #ece6fa 100%)"
+    }
   }
 }

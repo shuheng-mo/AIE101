@@ -53,3 +53,39 @@
   --grad-panel: radial-gradient(140% 120% at 30% 0%, #2c1852 0%, rgba(44,24,82,0) 60%),
                 linear-gradient(160deg, #1b0f33 0%, #120a24 100%); /* @kind color */
 }
+
+/* ============================================================
+   Light theme — "snowfield" day (data-theme="light" on <html>).
+   Same single Grape family, inverted lightness: paper background,
+   deep-grape ink, gold-deep as the text-grade gold. Only semantic
+   aliases are overridden; the ramp above is untouched. The night
+   scenery (aurora, moon, stars) is hidden by site.css; the snow
+   ridgeline shows instead.
+   ============================================================ */
+:root[data-theme="light"]{
+  /* --- surfaces (paper family) --- */
+  /* HSL below is COMPUTED from hex; do not hand-edit. */
+  --bg-void:        #faf8fe;  /* H260 S75 L98 · page void, day        */
+  --bg-base:        #f4f1fb;  /* H258 S56 L96 · paper base            */
+  --surface:        #eae4f9;  /* H257 S64 L94 · panel                 */
+  --surface-raised: #ddd2f3;  /* H260 S58 L89 · raised panel          */
+  --border-strong:  var(--grape-400);
+
+  /* --- ink (deep grape on paper) --- */
+  --text-strong:    var(--grape-950);
+  --text-body:      var(--grape-700);
+  --text-muted:     var(--grape-400);
+  --text-accent:    var(--grape-500);
+  --gold:           #c8952b;  /* gold-deep — text-grade on paper; --text-gold follows */
+
+  /* --- hairlines (dark-on-light) --- */
+  --line:       rgba(27,15,51,0.16);
+  --line-soft:  rgba(27,15,51,0.08);
+  --line-gold:  rgba(200,149,43,0.55);
+
+  /* --- day gradients: lavender mist, no aurora --- */
+  --grad-cover: radial-gradient(130% 90% at 85% 0%, #e2d6ff 0%, rgba(226,214,255,0) 55%),
+                linear-gradient(155deg, #faf8fe 0%, #ece6fa 100%); /* @kind color */
+  --grad-panel: radial-gradient(140% 120% at 30% 0%, #eae4f9 0%, rgba(234,228,249,0) 60%),
+                linear-gradient(160deg, #f4f1fb 0%, #ece6fa 100%); /* @kind color */
+}

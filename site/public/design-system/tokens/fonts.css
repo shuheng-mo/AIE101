@@ -1,6 +1,7 @@
 /* ============================================================
    AIE101 — Webfonts
-   All three families are self-hosted from ../fonts (OFL).
+   All three families are self-hosted from ../fonts (OFL), shipped
+   as WOFF2 (roughly half the TTF size; universal browser support).
    Space Grotesk — Latin / numerals (geometric display).
    Noto Sans SC — Chinese titles/body (solid squarish 黑体),
      shipped as a variable font covering weights 100–900.
@@ -13,7 +14,7 @@
   font-family:"Space Grotesk";
   font-style:normal; font-weight:300 700;
   font-display:swap;
-  src:url("../fonts/SpaceGrotesk-Variable.ttf") format("truetype-variations");
+  src:url("../fonts/SpaceGrotesk-Variable.woff2") format("woff2");
 }
 
 /* --- Noto Sans SC (Chinese titles/body — solid squarish 黑体) --- */
@@ -22,7 +23,7 @@
   font-family:"Noto Sans SC";
   font-style:normal; font-weight:100 900;
   font-display:swap;
-  src:url("../fonts/NotoSansSC-Variable.ttf") format("truetype-variations");
+  src:url("../fonts/NotoSansSC-Variable.woff2") format("woff2");
 }
 
 /* --- JetBrains Mono (self-hosted) — core weights --- */
@@ -30,29 +31,29 @@
   font-family:"JetBrains Mono";
   font-style:normal; font-weight:400;
   font-display:swap;
-  src:url("../fonts/JetBrainsMono-Regular.ttf") format("truetype");
+  src:url("../fonts/JetBrainsMono-Regular.woff2") format("woff2");
 }
 @font-face{
   font-family:"JetBrains Mono";
   font-style:italic; font-weight:400;
   font-display:swap;
-  src:url("../fonts/JetBrainsMono-Italic.ttf") format("truetype");
+  src:url("../fonts/JetBrainsMono-Italic.woff2") format("woff2");
 }
 @font-face{
   font-family:"JetBrains Mono";
   font-style:normal; font-weight:500;
   font-display:swap;
-  src:url("../fonts/JetBrainsMono-Medium.ttf") format("truetype");
+  src:url("../fonts/JetBrainsMono-Medium.woff2") format("woff2");
 }
 @font-face{
   font-family:"JetBrains Mono";
   font-style:normal; font-weight:600;
   font-display:swap;
-  src:url("../fonts/JetBrainsMono-SemiBold.ttf") format("truetype");
+  src:url("../fonts/JetBrainsMono-SemiBold.woff2") format("woff2");
 }
 @font-face{
   font-family:"JetBrains Mono";
   font-style:normal; font-weight:700;
   font-display:swap;
-  src:url("../fonts/JetBrainsMono-Bold.ttf") format("truetype");
+  src:url("../fonts/JetBrainsMono-Bold.woff2") format("woff2");
 }
