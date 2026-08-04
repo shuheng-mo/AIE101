@@ -14,8 +14,12 @@ import '../styles/twikoo-grape.css';
 
 // A public endpoint, not a secret. The env override exists so a preview build
 // can point at a different backend; the literal fallback keeps a build from
-// silently emitting `undefined` when the variable is simply unset.
-const envId = import.meta.env.PUBLIC_TWIKOO_ENV_ID ?? 'https://my-twikoo-bay.vercel.app/';
+// silently emitting `undefined` when the variable is simply unset. It is our
+// own subdomain, NOT the raw *.vercel.app URL: vercel.app is blocked/degraded
+// in mainland China, and a failed health probe is exactly what paints the
+// 「评论服务暂时不可用」 fallback. The CNAME lives in the same Cloudflare zone
+// as the main site (DNS only / grey cloud → cname.vercel-dns.com).
+const envId = import.meta.env.PUBLIC_TWIKOO_ENV_ID ?? 'https://twikoo.aie101.shuheng-mo.com/';
 const script = '/vendor/twikoo-1.7.15.all.min.js';
 ---
 <section class="comments" aria-label="评论">

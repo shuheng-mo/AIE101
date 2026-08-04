@@ -82,6 +82,15 @@ Article comments are Twikoo, and **both halves are self-hosted**:
   If comments ever go blank, check that backend first: a free Atlas cluster has already been
   reclaimed once for inactivity (Dec 2025 → Jul 2026), which kills every event at connect time
   while the Vercel function itself still reports READY.
+- **The endpoint the site talks to is `https://twikoo.aie101.shuheng-mo.com/`, not the raw
+  `*.vercel.app` URL** — vercel.app is blocked/degraded in mainland China, and since
+  `Comments.astro` health-probes the backend before init, mainland visitors without a proxy
+  got the 「评论服务暂时不可用」 fallback (Aug 2026 incident). The subdomain is a Cloudflare
+  CNAME → the project-specific value Vercel's Domains panel assigns
+  (`<hash>.vercel-dns-017.com` — Vercel's newer per-project DNS; the legacy
+  `cname.vercel-dns.com` still works but the panel won't verify without its exact value),
+  **DNS only / grey cloud**, same rules as the main domain; the domain is attached to the
+  `my-twikoo` Vercel project.
 
 `PUBLIC_TWIKOO_ENV_ID` (in `.env.example`) overrides the endpoint for preview builds; it is a
 public URL inlined into static HTML, **not** a secret. Empty falls back to the hardcoded
