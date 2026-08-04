@@ -190,3 +190,204 @@ blockquote {
 /* --- utility --- */
 .muted { color: var(--text-muted); }
 .gold  { color: var(--gold); }
+
+/* --- motion: restrained entrance & scroll reveal ---
+   Zero-JS safe: nothing hides unless the `js` class is on <html> (set by the
+   inline script in BaseLayout before paint). Reduced motion = fully static.
+   `rise` is also used by component-scoped entrance animations (HomeCover). */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity .6s ease, transform .6s cubic-bezier(.22, 1, .36, 1);
+  }
+  .js [data-reveal].revealed { opacity: 1; transform: none; }
+}
+
+/* homepage cover background (the signature --grad-cover, previously unused) */
+body[data-cover] {
+  background: var(--grad-cover) fixed;
+  background-color: var(--bg-base);
+}
+
+/* ============================================================
+   Night atmosphere — pure-CSS breathing background (zero JS):
+   1. aurora breath   body::before — two grape glows on an 18s
+      inhale → hold → exhale cycle (opacity + scale + drift)
+   2. aurora counter  .aurora-b    — a second glow rising from below
+      the horizon on a 27s counter-cycle; the two phases interfere
+      so the motion never reads as a loop
+   3. film grain      body::after  — static feTurbulence tile, kills
+      gradient banding, adds print/film texture
+   Breath depth is per-page via --aur-lo/--aur-hi: inner pages breathe
+   shallower so the text keeps priority.
+   Reduced motion: everything goes still, nothing disappears.
+   ============================================================ */
+
+/* --- 1 · aurora breath --- */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -25%;
+  z-index: -1;
+  pointer-events: none;
+  --aur-lo: 0.4;
+  --aur-hi: 1;
+  background:
+    radial-gradient(46% 36% at 78% 10%, rgba(58, 31, 112, 0.7), transparent 70%),
+    radial-gradient(40% 34% at 10% 84%, rgba(44, 24, 82, 0.65), transparent 70%);
+  animation: aurora-breath 18s ease-in-out infinite;
+}
+body:not([data-cover])::before { --aur-lo: 0.18; --aur-hi: 0.5; }
+@keyframes aurora-breath {
+  0%   { opacity: var(--aur-lo); transform: translate3d(-2%, -1.5%, 0) scale(1); }
+  45%  { opacity: var(--aur-hi); transform: translate3d(1.5%, 1%, 0) scale(1.07); }
+  60%  { opacity: var(--aur-hi); transform: translate3d(2%, 1.2%, 0) scale(1.065); }
+  100% { opacity: var(--aur-lo); transform: translate3d(-2%, -1.5%, 0) scale(1); }
+}
+
+/* --- 2 · counter-phase glow from below the horizon --- */
+.aurora-b {
+  position: fixed;
+  inset: -25%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(42% 38% at 50% 110%, rgba(77, 42, 134, 0.4), transparent 70%);
+  animation: aurora-drift-b 27s ease-in-out infinite alternate;
+}
+body:not([data-cover]) .aurora-b { display: none; }
+@keyframes aurora-drift-b {
+  from { transform: translate3d(-4%, 2%, 0) scale(1); }
+  to   { transform: translate3d(4%, -1%, 0) scale(1.1); }
+}
+
+/* --- 3 · film grain (static; above content, clicks pass through) --- */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='128' height='128' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ============================================================
+   The scene — one lone snow peak (both themes) + the night sky
+   (dark only): crescent moon, polaris above the summit, star field.
+   Composition anchors the hero's empty right half: moon high right,
+   polaris just over the apex, the peak rising from the bottom edge.
+   ============================================================ */
+.scene { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+.scene-night { position: absolute; inset: 0; }
+:root[data-theme="light"] .scene-night { display: none; }
+
+/* --- the lone peak: two faceted faces + a snow cap --- */
+.peak { position: absolute; right: 3%; bottom: 0; height: 52vh; width: auto; display: block; }
+.peak-face-l { fill: var(--peak-shadow); }
+.peak-face-r { fill: var(--peak-lit); }
+.peak-snow   { fill: var(--peak-snow); }
+:root {
+  --peak-shadow: #22123f;              /* grape-800 — night shadow face */
+  --peak-lit:    #341a5e;              /* grape-600 — moonlit face      */
+  --peak-snow:   rgba(226, 214, 255, 0.55);
+}
+:root[data-theme="light"] {
+  --peak-shadow: #c4b3ef;              /* H259 S63 L82 · shaded face    */
+  --peak-lit:    #e3daf9;              /* H259 S66 L92 · lit face       */
+  --peak-snow:   #ffffff;
+}
+
+/* --- the rolling range behind the peak (both themes) --- */
+.ridges { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 20vh; display: block; }
+.ridge-far  { fill: var(--ridge-far); }
+.ridge-near { fill: var(--ridge-near); }
+:root {
+  --ridge-far:  rgba(58, 31, 112, 0.45);  /* distant range, night haze */
+  --ridge-near: #1b0f33;                  /* grape-900 — nearer range  */
+}
+:root[data-theme="light"] {
+  --ridge-far:  #ece5fb;                  /* H258 S68 L94 · far snowline */
+  --ridge-near: #ded3f5;                  /* H259 S64 L89 · near range   */
+}
+@media (max-width: 640px) {
+  .peak { height: 36vh; opacity: 0.75; }
+}
+
+/* --- crescent moon: masked crescent (reads as moon at a glance),
+   anchored in the hero's empty right half --- */
+.moon {
+  position: absolute; top: 17%; right: 19%;
+  width: 48px; height: 48px;
+  fill: var(--paper);
+  opacity: 0.85;
+  filter: drop-shadow(0 0 16px rgba(244, 241, 251, 0.5));
+  animation: moon-glow 18s ease-in-out infinite;
+}
+@keyframes moon-glow { 0%, 100% { opacity: 0.6; } 45%, 60% { opacity: 0.95; } }
+
+/* --- polaris: a true 4-point sparkle in the hero void, over the summit --- */
+.polaris {
+  position: absolute; top: 36%; right: 27%;
+  width: 22px; height: 22px;
+  fill: var(--grape-100);
+  filter: drop-shadow(0 0 8px rgba(226, 214, 255, 0.55));
+  animation: polaris-twinkle 6s ease-in-out infinite;
+}
+@keyframes polaris-twinkle {
+  0%, 100% { opacity: 0.55; transform: scale(0.92); }
+  50%      { opacity: 1;    transform: scale(1.06); }
+}
+
+/* --- star field: 12 points, two slightly larger, out-of-phase --- */
+.star {
+  position: absolute;
+  width: 2px; height: 2px;
+  background: var(--grape-200);
+  opacity: 0.15;
+  animation: star-pulse var(--dur, 9s) ease-in-out var(--delay, 0s) infinite;
+}
+.star.s1  { top: 8%;  left: 30%;  --dur: 8s;  --delay: -2s; }
+.star.s2  { top: 16%; left: 52%;  --dur: 11s; --delay: -5s; }
+.star.s3  { top: 6%;  left: 70%;  --dur: 13s; --delay: -7s; width: 3px; height: 3px; }
+.star.s4  { top: 26%; left: 8%;   --dur: 9s;  --delay: -1s; }
+.star.s5  { top: 32%; left: 34%;  --dur: 15s; --delay: -9s; }
+.star.s6  { top: 24%; right: 6%;  --dur: 10s; --delay: -4s; }
+.star.s7  { top: 40%; left: 16%;  --dur: 12s; --delay: -6s; width: 3px; height: 3px; }
+.star.s8  { top: 52%; left: 4%;   --dur: 8s;  --delay: -3s; }
+.star.s9  { top: 58%; left: 30%;  --dur: 14s; --delay: -8s; }
+.star.s10 { top: 64%; right: 30%; --dur: 9s;  --delay: -2.5s; }
+.star.s11 { top: 74%; left: 12%;  --dur: 11s; --delay: -6.5s; }
+.star.s12 { top: 70%; right: 8%;  --dur: 13s; --delay: -10s; }
+@keyframes star-pulse { 0%, 100% { opacity: 0.12; } 50% { opacity: 0.85; } }
+
+/* --- day sky: no aurora breath, just a static sun-haze --- */
+:root[data-theme="light"] body::before {
+  animation: none;
+  opacity: 1;
+  background:
+    radial-gradient(46% 36% at 82% 8%, rgba(255, 255, 255, 0.9), transparent 70%),
+    radial-gradient(40% 34% at 8% 86%, rgba(226, 214, 255, 0.5), transparent 70%);
+}
+
+/* --- wordmark artwork on paper: deepen gold + muted mids --- */
+:root[data-theme="light"] .brand-mark path[fill="#E7B64B"],
+:root[data-theme="light"] .cover-mark path[fill="#E7B64B"] { fill: #c8952b; stroke: #c8952b; }
+:root[data-theme="light"] .brand-mark path[fill="#8479A8"],
+:root[data-theme="light"] .cover-mark path[fill="#8479A8"] { fill: #4d2a86; }
+:root[data-theme="light"] .cover-mark path[stroke="#8f6fd4"] { stroke: #6a45ad; }
+
+/* --- theme toggle: show the icon of the CURRENT theme --- */
+:root[data-theme="light"] .theme-toggle .ic-moon { display: none; }
+:root:not([data-theme="light"]) .theme-toggle .ic-sun { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  body::before, .aurora-b, .moon, .polaris, .star { animation: none; }
+  .moon { opacity: 0.75; }
+  .polaris { opacity: 0.85; }
+  .star { opacity: 0.3; }
+}

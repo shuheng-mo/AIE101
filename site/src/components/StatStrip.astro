@@ -3,23 +3,61 @@
 // forward facts (cadence / open / free / license), NOT fabricated inventory.
 // Uses the whole content width so the page reads as "filled", and every tile
 // is plainly a label, not a clickable card — no ambiguity about what it is.
+// Numeric tiles count to their value when scrolled into view (JS only;
+// the static text is always the final value, so no-JS loses nothing).
 const stats = [
   { v: '季度', unit: '', label: '真实市场 × JD 对标机制', accent: false },
-  { v: '100', unit: '%', label: '代码开源 · 可复现', accent: false },
-  { v: '0', unit: '', label: '付费墙 · 永久免费', accent: true },
+  { v: '100', unit: '%', label: '代码开源 · 可复现', accent: false, count: { from: 0, to: 100 } },
+  { v: '0', unit: '', label: '付费墙 · 永久免费', accent: true, count: { from: 12, to: 0 } },
   { v: 'MIT', unit: '+CC', label: '代码 / 内容双许可', accent: false },
 ];
 ---
-<section class="stats" aria-label="专栏概览">
+<section class="stats" aria-label="专栏概览" data-reveal>
   {stats.map((s) => (
     <div class="stat">
       <div class:list={['stat-v', 'latin', { gold: s.accent }]}>
-        {s.v}<span class="stat-unit">{s.unit}</span>
+        {s.count ? (
+          <span class="stat-num" data-from={s.count.from} data-to={s.count.to}>{s.v}</span>
+        ) : (
+          s.v
+        )}<span class="stat-unit">{s.unit}</span>
       </div>
       <div class="stat-label">{s.label}</div>
     </div>
   ))}
 </section>
+
+<script>
+  // Count-up (and the paywall count-DOWN to zero) on first scroll into view.
+  // Skipped entirely under prefers-reduced-motion: final values are already
+  // in the markup.
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const nums = document.querySelectorAll<HTMLElement>('.stat-num[data-to]');
+  if (!reduce && nums.length > 0) {
+    const run = (el: HTMLElement) => {
+      const from = Number(el.dataset.from);
+      const to = Number(el.dataset.to);
+      const dur = 900;
+      const t0 = performance.now();
+      const step = (t: number) => {
+        const p = Math.min(1, (t - t0) / dur);
+        const e = 1 - Math.pow(1 - p, 3);
+        el.textContent = String(Math.round(from + (to - from) * e));
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) {
+          run(e.target as HTMLElement);
+          io.unobserve(e.target);
+        }
+      }
+    });
+    nums.forEach((n) => io.observe(n));
+  }
+</script>
 
 <style>
   .stats {

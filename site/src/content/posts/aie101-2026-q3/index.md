@@ -1,10 +1,13 @@
 ---
 title: AIE101 2026 Q3 Report · 该交卷了
+series: 季度行业研究报告
 date: 2026-08-03
 tags:
   - report
   - AIE101
 summary: 2026年第三季度，AI行业当下在干嘛，未来又想走向何方?
+cover: ./2-2-两边都重仓的才是真的能做.png
+coverAlt: 散点图:学界热度 × 业界热度,两边都重仓的术语才是真的能做
 draft: false
 publish: false
 distribute: []

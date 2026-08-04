@@ -14,7 +14,7 @@ interface Props {
 }
 const { label, latin, unit = '期', empty = '首期即将发布，敬请期待。', posts } = Astro.props;
 ---
-<section class="zone post-zone">
+<section class="zone post-zone" data-reveal>
   <div class="zone-label">
     <span class="eyebrow">{label}</span>
     <span class="latin pz-latin">{latin}</span>
@@ -31,6 +31,8 @@ const { label, latin, unit = '期', empty = '首期即将发布，敬请期待�
           latin={p.data.latin}
           date={p.data.date}
           summary={p.data.summary}
+          cover={p.data.cover}
+          coverAlt={p.data.coverAlt}
         />
       ))
     ) : (

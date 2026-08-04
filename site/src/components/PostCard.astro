@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+
 interface Props {
   href: string;
   title: string;
@@ -7,21 +9,28 @@ interface Props {
   latin?: string;
   date: Date;
   summary: string;
+  /** Article cover — also shown as the card thumbnail, so the column's
+      chart-driven identity is visible in the list, not just on social. */
+  cover?: ImageMetadata;
+  coverAlt?: string;
 }
-const { href, title, series, issue, latin, date, summary } = Astro.props;
+const { href, title, series, issue, latin, date, summary, cover, coverAlt } = Astro.props;
 const dateStr = date.toISOString().slice(0, 10);
 ---
-<a class="card" href={href}>
-  <div class="card-meta">
-    {series && <span class="eyebrow">{series}</span>}
-    {issue !== undefined && <span class="issue">#{issue}</span>}
-    <span class="mono muted card-date">{dateStr}</span>
+<a class:list={['card', { 'has-cover': cover }]} href={href}>
+  <div class="card-text">
+    <div class="card-meta">
+      {series && <span class="eyebrow">{series}</span>}
+      {issue !== undefined && <span class="issue">#{issue}</span>}
+      <span class="mono muted card-date">{dateStr}</span>
+    </div>
+    <h3 class="card-title">
+      {latin && <span class="latin">{latin}</span>}
+      {title}
+    </h3>
+    <p class="card-summary muted">{summary}</p>
   </div>
-  <h3 class="card-title">
-    {latin && <span class="latin">{latin}</span>}
-    {title}
-  </h3>
-  <p class="card-summary muted">{summary}</p>
+  {cover && <Image class="card-thumb" src={cover} alt={coverAlt ?? ''} width={360} />}
 </a>
 
 <style>
@@ -32,13 +41,34 @@ const dateStr = date.toISOString().slice(0, 10);
     padding: var(--sp-6) 0;
     transition: padding-left .18s ease, background .18s ease;
   }
+  .card.has-cover {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--sp-6);
+    align-items: center;
+  }
   .card:hover {
     padding-left: var(--sp-4);
     background: linear-gradient(90deg, color-mix(in srgb, var(--surface) 70%, transparent), transparent 70%);
   }
+  .card-text { min-width: 0; }
   .card-meta { display: flex; align-items: baseline; gap: var(--sp-3); margin-bottom: var(--sp-3); }
   .card-date { font-size: var(--t-xs); margin-left: auto; }
   .card-title { margin: 0 0 var(--sp-2); font-size: var(--t-h3); }
   .card-title .latin { margin-right: 0.35em; color: var(--gold); }
   .card-summary { margin: 0; font-size: var(--t-sm); line-height: var(--lh-body); }
+
+  .card-thumb {
+    width: 168px; height: 112px;
+    object-fit: cover;
+    border: var(--hair) solid var(--line);
+    border-radius: var(--radius);
+    transition: border-color .18s ease;
+  }
+  .card:hover .card-thumb { border-color: var(--line-gold); }
+
+  @media (max-width: 640px) {
+    .card.has-cover { grid-template-columns: 1fr; }
+    .card-thumb { display: none; }
+  }
 </style>

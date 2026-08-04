@@ -2,8 +2,15 @@
 // Learning roadmap — the homepage counterpart to <ReportBlock />. The report is
 // the outward-facing market research; this is what I'm actually learning, in
 // order, shipped as sprints. Own description, own entry link.
+// Numbered rows mirror ReportBlock's deliver list so the two zones carry
+// equal visual weight on the homepage.
+const delivers = [
+  ['目标公开', '每个 sprint 开始前写明:学什么、为什么、做到什么程度算完。'],
+  ['产出公开', '代码、笔记、demo 全部入库,可复现、可质疑。'],
+  ['复盘公开', '每期结束回看:哪些成了,哪些是坑,下一期怎么调。'],
+];
 ---
-<section class="zone">
+<section class="zone" data-reveal>
   <div class="zone-label">
     <span class="eyebrow">路线图</span>
     <span class="latin road-latin">Roadmap</span>
@@ -15,6 +22,16 @@
       我自己的技术学习路线，按 sprint 推进：<strong>每一期的目标、产出与代码全部公开</strong>。
     </p>
 
+    <ol class="deliver">
+      {delivers.map(([t, d], i) => (
+        <li class="deliver-row">
+          <span class="deliver-no mono">{String(i + 1).padStart(2, '0')}</span>
+          <span class="deliver-name">{t}</span>
+          <span class="deliver-desc muted">{d}</span>
+        </li>
+      ))}
+    </ol>
+
     <a href="/roadmap/" class="road-more">进入路线图 →</a>
   </div>
 </section>
@@ -22,6 +39,26 @@
 <style>
   .road-latin { font-size: var(--t-lead); }
   .road-status { font-size: var(--t-xs); margin-top: var(--sp-1); }
-  .road-lead { font-size: var(--t-lead); max-width: 76ch; margin: 0 0 var(--sp-6); }
+  .road-lead { font-size: var(--t-lead); max-width: 76ch; margin: 0 0 var(--sp-8); }
+
+  .deliver { list-style: none; margin: 0 0 var(--sp-8); padding: 0; }
+  .deliver-row {
+    display: grid;
+    grid-template-columns: 40px minmax(140px, 220px) 1fr;
+    gap: var(--sp-5);
+    align-items: baseline;
+    padding: var(--sp-5) 0;
+    border-top: var(--hair) solid var(--line);
+  }
+  .deliver-row:last-child { border-bottom: var(--hair) solid var(--line); }
+  .deliver-no { color: var(--gold); font-size: var(--t-sm); letter-spacing: var(--track-mono); }
+  .deliver-name { font-weight: var(--w-bold); color: var(--text-strong); }
+  .deliver-desc { font-size: var(--t-sm); line-height: var(--lh-body); }
+
   .road-more { font-size: var(--t-sm); }
+
+  @media (max-width: 640px) {
+    .deliver-row { grid-template-columns: 32px 1fr; row-gap: var(--sp-2); }
+    .deliver-desc { grid-column: 2; }
+  }
 </style>

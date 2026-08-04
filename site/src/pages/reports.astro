@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PostZone from '../components/PostZone.astro';
+import ReportShelf from '../components/ReportShelf.astro';
 import { taggedPosts } from '../lib/posts';
 
 // Quarterly industry research: first-hand JD analysis + deep-dive research.
@@ -9,11 +9,11 @@ const reports = await taggedPosts('report');
 ---
 <BaseLayout title="季度行业研究报告" description="AIE101 季度行业研究报告 — 真实 JD 分析与行业深度研究。">
   <a class="back-link" href="/">← 返回首页</a>
-  <section class="page-head">
+  <section class="page-head" data-reveal>
     <span class="eyebrow">季度报告 · QUARTERLY REPORT</span>
     <h1>季度行业研究报告</h1>
     <p class="lead muted">真实 JD 分析与行业深度研究，每季度一次。</p>
   </section>
 
-  <PostZone label="往期" latin="Reports" posts={reports} />
+  <ReportShelf posts={reports} />
 </BaseLayout>
