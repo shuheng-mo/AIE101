@@ -81,7 +81,11 @@ Article comments are Twikoo, and **both halves are self-hosted**:
   Upstash store** — the admin entry point is the gear icon Twikoo renders in its own footer.
   If comments ever go blank, check that backend first: a free Atlas cluster has already been
   reclaimed once for inactivity (Dec 2025 → Jul 2026), which kills every event at connect time
-  while the Vercel function itself still reports READY.
+  while the Vercel function itself still reports READY. Atlas auto-pauses a Free cluster after
+  **30 days with no connections**; to keep that clock from ever expiring,
+  `site/src/pages/api/twikoo-keepalive.ts` is invoked weekly by a Vercel Cron
+  (`site/vercel.json`) — one `GET_CONFIG` call is enough DB activity to reset it, and a
+  non-2xx run doubles as a dead-backend alarm in the Vercel dashboard.
 - **The endpoint the site talks to is `https://twikoo.aie101.shuheng-mo.com/`, not the raw
   `*.vercel.app` URL** — vercel.app is blocked/degraded in mainland China, and since
   `Comments.astro` health-probes the backend before init, mainland visitors without a proxy

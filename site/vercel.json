@@ -1,0 +1,8 @@
+{
+  "crons": [
+    {
+      "path": "/api/twikoo-keepalive",
+      "schedule": "17 3 * * 1"
+    }
+  ]
+}
