@@ -8,9 +8,17 @@ Guidance for **any** coding agent (Claude Code, OpenAI Codex, Cursor, Aider, Gem
 
 ## What this is
 
-AIE101 is an independent Chinese-language deep-tech content column (for experienced AI **application** engineers, not ML researchers), separate from the owner's personal site. This repo holds the Astro site, the brand design system, and the content pipeline. **Visibility strategy: Private now → Public later. The switch is the user's call — never flip it, and never assume the repo is already public.** A full pre-public security checklist is required before that switch (see `docs/pre-public-checklist.md` once created).
+AIE101 is an independent Chinese-language deep-tech content column (for experienced AI **application** engineers, not ML researchers), separate from the owner's personal site. This repo holds the Astro site, the brand design system, and the content pipeline. **Visibility strategy: Private now → Public later. The switch is the user's call — never flip it, and never assume the repo is already public.** A full pre-public security checklist is required before that switch (see `docs/pre-public-checklist.md`).
 
 Two internal planning docs — `AIE101_Repo_Setup_Spec.md` (the authoritative requirements spec) and `IMPLEMENTATION_PLAN.md` (task breakdown) — live in the repo root but are **gitignored** (local-only). Read them for full context on decisions and constraints; they are the source of truth over this summary.
+
+## Repository layout
+
+- `site/` — the Astro site (all site work happens here).
+- `code/` — public source & data disclosure for articles: `quarterly-report/` (Jupyter notebooks with the quarterly report's methodology and data) and `sprints/` (source from roadmap sprints). Linked from the site/README; not built.
+- `tools/content-sync/` — the Obsidian-vault → site copy script (see Content pipeline).
+- `docs/` — design-system spec and the pre-public checklist. `docs/phase-f-distribution-spec.md` and `docs/superpowers/` are gitignored (local-only internal planning).
+- `design-system/` — authoritative brand source, **gitignored (local-only)**; the tracked copy is `site/public/design-system/` (see below).
 
 ## Commands
 
@@ -20,11 +28,13 @@ The site lives in `site/`. Run everything from there:
 cd site
 npm install
 npm run dev       # local dev server
-npm run build     # static build → site/dist/
+npm run build     # astro build → site/dist/, then pagefind --site dist (search index)
 npm run preview   # serve the built output
 ```
 
-There is no test suite yet. Astro 5, static output, zero-JS by default.
+There is no test suite yet — `npm run build` is the verification gate (it type-checks frontmatter schemas and fails on broken image paths). Astro 5, static output, zero-JS by default.
+
+**Site search is Pagefind**: the index only exists in the built output (`/pagefind/` under `dist/`), so search in `astro dev` degrades to a one-line notice by design. `SearchDialog.astro` lazy-loads the Pagefind UI on first open and re-skins it with Grape tokens via `--pagefind-ui-*` custom properties.
 
 ## Architecture
 
@@ -59,7 +69,7 @@ component that owns the widget, with every selector anchored under the widget's 
 
 Article comments are Twikoo, and **both halves are self-hosted**:
 
-- **Frontend**: `site/public/vendor/twikoo-<version>.all.min.js`, committed (~1MB). Version in the
+- **Frontend**: `site/public/vendor/twikoo-1.7.15.all.min.js`, committed (~1MB). Version in the
   filename — upgrading means dropping in a new file and bumping the reference in
   `Comments.astro`, which also busts caches for free. Self-hosted for the same reason as the
   fonts: no runtime third-party domain, and mainland CDN reachability is not left to chance.
@@ -74,8 +84,9 @@ Article comments are Twikoo, and **both halves are self-hosted**:
   while the Vercel function itself still reports READY.
 
 `PUBLIC_TWIKOO_ENV_ID` (in `.env.example`) overrides the endpoint for preview builds; it is a
-public URL inlined into static HTML, **not** a secret. Every failure path — script 404, init
-throw, rejected promise — degrades to a one-line notice, never a blocked article.
+public URL inlined into static HTML, **not** a secret. Empty falls back to the hardcoded
+production endpoint in `Comments.astro`. Every failure path — script 404, init throw, rejected
+promise — degrades to a one-line notice, never a blocked article.
 
 ### Content pipeline
 
@@ -85,28 +96,40 @@ throw, rejected promise — degrades to a one-line notice, never a blocked artic
 - `cover` (optional, `image()`-validated) feeds the **social/OG card only** — it is not rendered in the article body. Without it, sharing falls back to `site/public/og-default.png`. OG/Twitter meta live in `BaseLayout.astro`; `Astro.site` must stay set or the absolute URLs they emit break.
 - **Obsidian vault is the single source of truth for article content.** Final drafts are copied in by **`tools/content-sync/sync.py`** (stdlib-only Python; see its README), which converts `![[embeds]]`, `[[links]]` and `cover:` wikilinks, and copies attachments. Run it with `--dry-run` first, then `npm run build`. Do NOT set up a symlink or live-sync between the vault and this repo (avoids two systems watching one file).
 
+### Runtime bits: view/like counters
+
+`output: 'static'` in `astro.config.mjs`; the Vercel adapter (`@astrojs/vercel`) exists only so
+`site/src/pages/api/{view,like,post-stats}.ts` (`export const prerender = false`) run on-demand as
+serverless functions. They hit **Upstash Redis over REST** (`site/src/lib/redis.ts`) — no persistent
+socket, so cold starts are fine. Credentials accept both naming schemes: the Vercel×Upstash
+integration's `KV_REST_API_URL` / `KV_REST_API_TOKEN` and Upstash-native `UPSTASH_REDIS_REST_URL` /
+`UPSTASH_REDIS_REST_TOKEN`. Slugs are validated against `^[a-z0-9-]+$` (≤128 chars) before being
+interpolated into Redis keys. If the env vars are unset, the API returns 5xx and the UI
+(`PostStats.astro`) degrades to a `—` placeholder — reading is never blocked.
+
 ## Brand design system — non-negotiable rules
 
-Any UI work must obey these (from the "AIE101 Design System" brief). Violating them is a real regression, not a style nit:
+Any UI work must obey these (from the "AIE101 Design System" brief, `docs/design-system-spec.md`). Violating them is a real regression, not a style nit:
 
-- **Single-family "Grape" violet only** (hue ~258–268°). Deep nightfall base; layer by lightness/saturation, never jump to blue or pink. Bright accents only for titles/marks: gold `#e7b64b`, paper `#f4f1fb`, same-family violet `#c4a8ff`.
+- **Single-family "Grape" violet only** (hue ~258–268°). Layer by lightness/saturation, never jump to blue or pink. **Two themes share this one family**: dark "nightfall" (default) and light "snowfield" (`:root[data-theme="light"]` in `tokens/colors.css` — only semantic aliases are overridden, the ramp is untouched; mirrored in `colors.json`'s `light-theme` block). Theme is set pre-paint by an inline script in `BaseLayout.astro` (localStorage key `aie101-theme` → OS preference → dark) and flipped by the header toggle in `SiteHeader.astro`. Bright accents only for titles/marks: gold `#e7b64b` (dark) / `#c8952b` (light), paper `#f4f1fb`, same-family violet `#c4a8ff`. The atmospheric scenery: **a rolling mountain range along the bottom with one tall irregular faceted snow peak rising in front of it (both themes)**; the dark theme adds the night sky — glowing crescent moon + polaris (4-point sparkle) anchored in the hero's right half + a 12-point star field + aurora breath. All zero-JS layers in `site.css` under `.scene`.
 - **Restraint over decoration**: 1px hairlines, **right angles (`--radius: 0`)**, aligned grid. Gradients set mood; type carries information.
 - **No** cartoon illustrations, hand-drawn labels, rounded+shadow "candy" UI, or **emoji**. Icons = minimal line art / abstract tech diagrams only.
 - Fonts: Space Grotesk (Latin/numbers, self-hosted variable), Noto Sans SC (Chinese, 900 for titles), JetBrains Mono (code/labels). All self-hosted under the served `design-system/fonts/`.
-- **Logotype is a faceted geometric SVG wordmark, NOT a font** (`logotype/aie101-wordmark-final.svg`; `aie101-icon-a1.svg` is the ≤32px derivative). The old "A1 monogram + I-bar that reads 'AI'" idea is **deprecated/removed** — do not reintroduce it.
+- **Logotype is a faceted geometric SVG wordmark, NOT a font** (`logotype/aie101-wordmark-final.svg`; `aie101-icon-a1.svg` is the ≤32px derivative). **The "A1 = AI" reading is the brand's core idea, not a deprecated one**: the site header (`SiteHeader.astro`) inlines the wordmark so that at rest only the two gold letters show — A·1, which reads as "AI" (identical to `aie101-icon-a1.svg`, whose tail 1 carries the same `translate(-806,0)` rest position) — and on hover/focus it unfolds into the full AIE101. Pure CSS, zero JS; `prefers-reduced-motion` shows the full wordmark. Keep both states driven by this same artwork.
 
 ## Token discipline
 
 - `design-system/tokens/*.css` are the human-facing tokens; `colors.json` / `typography.json` are the machine-readable mirror.
 - **HSL annotations must be computed from hex, never hand-written** (this project has a documented history of comment hue drifting from the actual value). When adding/changing a color, compute HSL programmatically (Python `colorsys`) and write the computed value into both the CSS comment and `colors.json`. `colors.json`'s HSL is authoritative-by-computation.
 
-## Fonts: the Noto subset
+## Fonts: self-hosted WOFF2
 
-`design-system/fonts/NotoSansSC-Variable.ttf` is a **GB2312 subset (~4.1MB)** of the full 17.7MB variable font — kept under the 5MB commit threshold while covering essentially all modern Chinese prose, with the weight axis (100–900) preserved. If a future article needs a glyph outside GB2312, re-subset with an expanded charset (fonttools `pyftsubset --text-file=...`, drop hinting, keep `fvar`). **Do not commit a single file over 5MB** — pause and ask (`.gitignore` § 4.3 rationale).
+All fonts are served as **WOFF2** (`design-system/fonts/*.woff2`) — roughly half the TTF size, universally supported. `NotoSansSC-Variable.woff2` (~2MB) is a **GB2312 subset** of the full 17.7MB variable font, covering essentially all modern Chinese prose with the weight axis (100–900) preserved. If a future article needs a glyph outside GB2312, re-subset with an expanded charset (fonttools `pyftsubset --text-file=...`, drop hinting, keep `fvar`), then recompress to WOFF2 (`python -m fontTools.ttLib.woff2 compress`, needs the `brotli` package). The hero-critical variable fonts are preloaded in `BaseLayout.astro`. **Do not commit a single file over 5MB** — pause and ask (`.gitignore` § 4.3 rationale).
 
 ## Security / git hygiene
 
-- Secrets never enter git history — not even "commit then delete" (history keeps it). The site's **only runtime secrets** are the Upstash Redis REST credentials (`UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN`) that back the article view-count / like counters in `site/src/pages/api/*`. They are registered by name in `.env.example`; real values go in `.env.local` (gitignored) or Vercel's env panel — never in git. If the endpoints' env vars are unset, the API returns 5xx and the UI degrades to a `—` placeholder (reading is never blocked).
-- A **local gitleaks pre-commit hook** (`.git/hooks/pre-commit`) blocks staged secrets. It is NOT in the repo — after a fresh clone, reinstall: `brew install gitleaks` and re-add the hook. It substitutes for GitHub Push Protection, which is unavailable on the free private repo (enable it once the repo goes Public).
-- `.gitignore` is intentionally detailed (large design intermediates, `*standalone*.html`, `.vercel/`, etc.) — extend it rather than replacing with a generic template.
+- Secrets never enter git history — not even "commit then delete" (history keeps it). The site's **only runtime secrets** are the Upstash Redis REST credentials (either the `KV_REST_API_*` or `UPSTASH_REDIS_REST_*` naming, see above). They are registered by name in `.env.example`; real values go in `.env.local` (gitignored) or Vercel's env panel — never in git.
+- A **local gitleaks pre-commit hook** (`.git/hooks/pre-commit`) blocks staged secrets (config: `.gitleaks.toml`). It is NOT in the repo — after a fresh clone, reinstall: `brew install gitleaks` and re-add the hook. It substitutes for GitHub Push Protection, which is unavailable on the free private repo (enable it once the repo goes Public).
+- `.gitignore` is intentionally detailed (large design intermediates, `*standalone*.html`, `.vercel/`, local-only planning docs, `/design-system/`, etc.) — extend it rather than replacing with a generic template.
 - Deployment target is Vercel + custom domain `aie101.shuheng-mo.com` via Cloudflare CNAME (**DNS only / grey cloud**; never Cloudflare Tunnel; if ever Proxied, SSL/TLS must be Full/Full-strict).
+- Before any Private → Public switch, work through `docs/pre-public-checklist.md`.
