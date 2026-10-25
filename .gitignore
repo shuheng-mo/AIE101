@@ -31,6 +31,8 @@ Thumbs.db
 # 内部规划文档 —— 不入库，仅本地留存（需求 spec 与任务拆解，非仓库产物）
 AIE101_Repo_Setup_Spec.md
 IMPLEMENTATION_PLAN.md
+# 个人补课与影响力计划 —— 含求职数据，仅本地留存（通配以覆盖后续版本）
+/补课大纲与个人影响力计划*.md
 # 分发/部署 spec 含未公开的分发计划（§5），转 public 前决定不公开，仅本地留存
 docs/phase-f-distribution-spec.md
 # brainstorming 产物（设计 spec / 实施计划）—— 内部规划，仅本地留存
