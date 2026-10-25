@@ -1,0 +1,32 @@
+[project]
+name = "aie101-sprint1"
+version = "0.1.0"
+description = "AIE101 Sprint 1 — Agent Loop：100 行里的 harness（mini-swe-agent × 国产模型 × SWE-bench Verified）"
+requires-python = ">=3.12,<3.13"
+license = "MIT"
+dependencies = [
+    "mini-swe-agent==2.4.6",
+    # litellm 1.106.x 缺 `mcp` 模块，所有带工具的运行都会崩（mini-swe-agent issue #1003）
+    "litellm>=1.75.5,<1.106",
+    "datasets>=3.0",
+    "pandas>=2.2",
+    "matplotlib>=3.9",
+    "pyyaml>=6.0",
+    "python-dotenv>=1.0",
+    "sb-cli>=0.1.5",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+# 本地判分的备选路径；Apple Silicon 上走 x86 模拟，慢且占几十 GB 镜像
+local-eval = ["swebench>=5.0"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sprint1"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

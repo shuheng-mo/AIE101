@@ -1,0 +1,9 @@
+# DeepSeek 官方 API。型号以执行当天的官网文档为准，填好后删掉 TODO。
+model:
+  model_name: "deepseek/TODO-model-id"
+  model_kwargs:
+    # pass@k / pass^k 需要每次尝试真的独立采样：温度不能是 0。
+    # 按该型号官方推荐的编码温度填，三家各自填、各自记在文章里。
+    temperature: null  # TODO
+  # 新型号多半不在 litellm 价格表里；成本由 analyze.py 按 configs/prices.yaml 自己算
+  cost_tracking: ignore_errors

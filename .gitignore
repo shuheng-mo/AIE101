@@ -13,6 +13,13 @@ dist/
 .astro/
 .vercel/
 
+# --- Python（code/ 下的 sprint 与季度报告） ---
+.venv/
+__pycache__/
+.pytest_cache/
+# sprint 原始轨迹体积大，不入库；判分结果与汇总在 results/，入库
+code/sprints/*/runs/
+
 # --- 操作系统噪音文件 ---
 .DS_Store
 Thumbs.db

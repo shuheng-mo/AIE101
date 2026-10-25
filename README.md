@@ -23,7 +23,7 @@
 
 ### Sprints源码
 
-- sprint-1
+- [Sprint 1 · Agent Loop：100 行里的 harness](code/sprints/sprint-1)
 
 ## 开发
 
