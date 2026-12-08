@@ -8,14 +8,23 @@ Guidance for **any** coding agent (Claude Code, OpenAI Codex, Cursor, Aider, Gem
 
 ## What this is
 
-AIE101 is an independent Chinese-language deep-tech content column (for experienced AI **application** engineers, not ML researchers), separate from the owner's personal site. This repo holds the Astro site, the brand design system, and the content pipeline. **Visibility strategy: Private now → Public later. The switch is the user's call — never flip it, and never assume the repo is already public.** A full pre-public security checklist is required before that switch (see `docs/pre-public-checklist.md`).
+AIE101 is an independent Chinese-language deep-tech content column (for experienced AI **application** engineers, not ML researchers), separate from the owner's personal site. **This repo is website + articles only**: the Astro site, the brand design system, and the content pipeline. The engineering-practice backbone of the column's content is the flagship project **BlackDog.ai** (`github.com/shuheng-mo/blackdog.ai`, a separate repo) — see the hard rules below. **The repo is public** (the private→public switch was made after working through `docs/pre-public-checklist.md`); never change visibility or push on the user's behalf without an explicit ask.
 
-Two internal planning docs — `AIE101_Repo_Setup_Spec.md` (the authoritative requirements spec) and `IMPLEMENTATION_PLAN.md` (task breakdown) — live in the repo root but are **gitignored** (local-only). Read them for full context on decisions and constraints; they are the source of truth over this summary.
+Two internal planning docs — `AIE101_Repo_Setup_Spec.md` and `IMPLEMENTATION_PLAN.md` — live in the repo root but are **gitignored** (local-only). They predate the 2026-12 strategic realignment and are **historical**: where they conflict with this file, this file wins.
+
+## Strategic boundary (2026-12 realignment) — hard rules
+
+1. **This repo is website + articles only.** No BlackDog.ai product development here; no new standalone teaching/experiment engineering projects; engineering source, experiments, benchmarks and repro commands belong in the BlackDog.ai repo (no submodules, no cross-repo runtime deps, no competing engineering spec here).
+2. **Never copy BlackDog.ai source into this repo.** Articles about BlackDog.ai must link real, existing URLs (repo / source path / commit SHA / release tag). If it cannot be linked, it cannot be claimed; link Roadmap entries for anything not yet built — never invent source paths.
+3. **planned ≠ published.** `site/src/data/seasons.ts` is the single source for Season/Sprint data; candidate article titles and `Planned` statuses flip only when a real post ships (`postSlug` set). No fabricated experiment data, demos, or unshipped features on any page.
+4. **Article canon**: Problem → Research → Hypothesis → Implementation → Experiment → Results → Trade-offs → Release. Section headings may flex; the discipline does not — problems before tech, facts separated from inference, plans separated from shipped work.
+5. **Published articles are immutable.** Never change a published article's URL, body, or data; corrections and strategy updates go in as dated appended editor's notes only (see the manifesto's 2026-12-08 note for the form).
+6. **The design-system rules below apply absolutely** to every new block, page, or component.
+7. **Old `code/` lives only at tag `archive/pre-blackdog-2026-12`** (Q3 notebook + sprint scaffold; the owner pushes the tag). Never resurrect it into the worktree; link it only via the tag-pinned GitHub URLs in the README's 历史归档 section.
 
 ## Repository layout
 
-- `site/` — the Astro site (all site work happens here).
-- `code/` — public source & data disclosure for articles: `quarterly-report/` (Jupyter notebooks with the quarterly report's methodology and data) and `sprints/` (source from roadmap sprints). Linked from the site/README; not built.
+- `site/` — the Astro site (all site work happens here). `site/src/data/seasons.ts` holds the Season/Sprint roadmap consumed by the homepage flagship block and `/roadmap/`.
 - `tools/content-sync/` — the Obsidian-vault → site copy script (see Content pipeline).
 - `docs/` — design-system spec and the pre-public checklist. `docs/phase-f-distribution-spec.md` and `docs/superpowers/` are gitignored (local-only internal planning).
 - `design-system/` — authoritative brand source, **gitignored (local-only)**; the tracked copy is `site/public/design-system/` (see below).
@@ -28,13 +37,13 @@ The site lives in `site/`. Run everything from there:
 cd site
 npm install
 npm run dev       # local dev server
-npm run build     # astro build → site/dist/, then pagefind --site dist (search index)
+npm run build     # astro build → site/dist/client/ (Vercel adapter), pagefind index → dist/pagefind/
 npm run preview   # serve the built output
 ```
 
 There is no test suite yet — `npm run build` is the verification gate (it type-checks frontmatter schemas and fails on broken image paths). Astro 5, static output, zero-JS by default.
 
-**Site search is Pagefind**: the index only exists in the built output (`/pagefind/` under `dist/`), so search in `astro dev` degrades to a one-line notice by design. `SearchDialog.astro` lazy-loads the Pagefind UI on first open and re-skins it with Grape tokens via `--pagefind-ui-*` custom properties.
+**Site search is Pagefind**: the index only exists in the built output (`dist/pagefind/`, indexing pages under `dist/client/`), so search in `astro dev` degrades to a one-line notice by design. `SearchDialog.astro` lazy-loads the Pagefind UI on first open and re-skins it with Grape tokens via `--pagefind-ui-*` custom properties.
 
 ## Architecture
 
@@ -103,8 +112,8 @@ promise — degrades to a one-line notice, never a blocked article.
 
 ### Content pipeline
 
-- Articles are Astro content-collection entries: `site/src/content/posts/**/*.md`, schema in `site/src/content.config.ts` (Astro 5 `glob()` loader). Frontmatter carries engineering-flavored metadata (`series`, `issue`, `latin`) that the templates render as brand texture (e.g. gold `#6`).
-- **Routing is by tag, not by directory**: `tags: [sprint]` → `/roadmap/` (the learning roadmap), `tags: [report]` → `/reports/` (quarterly JD analysis + industry research). Both lists build themselves via `taggedPosts()` in `site/src/lib/posts.ts` — adding an article needs no code change. A tag typo is *not* an error; the article just appears in neither list.
+- Articles are Astro content-collection entries: `site/src/content/posts/**/*.md`, schema in `site/src/content.config.ts` (Astro 5 `glob()` loader). Frontmatter carries engineering-flavored metadata (`series`, `issue`, `latin`) that the templates render as brand texture (e.g. gold `#6`). Optional `resources: [{kind, label, url}]` renders the 相关工程资源 block after the body — BlackDog.ai coverage uses it to link real repo/source/release entries (rule 2 above). `draft: true` is respected by `getStaticPaths` — drafts never emit a page.
+- **Routing is by tag, not by directory**: `tags: [sprint]` → `/roadmap/` (Season articles of the 01 Build in Public line — BlackDog.ai coverage; the Season plan itself renders from `seasons.ts`, published posts append below), `tags: [report]` → `/reports/` (quarterly JD analysis + industry research). Both lists build themselves via `taggedPosts()` in `site/src/lib/posts.ts` — adding an article needs no code change. A tag typo is *not* an error; the article just appears in neither list.
 - **One directory per article — `posts/<slug>/index.md` with its images alongside**, referenced relatively (`![](./diagram.png)`). Astro then optimizes them (webp, hashed, width/height injected) and **fails the build on a broken path**. The older flat `posts/<slug>.md` resolves to the same URL and still works, but new articles use the directory form. Do not put article images in `public/` — that skips optimization and turns a typo into a silent 404.
 - `cover` (optional, `image()`-validated) feeds the **social/OG card only** — it is not rendered in the article body. Without it, sharing falls back to `site/public/og-default.png`. OG/Twitter meta live in `BaseLayout.astro`; `Astro.site` must stay set or the absolute URLs they emit break.
 - **Obsidian vault is the single source of truth for article content.** Final drafts are copied in by **`tools/content-sync/sync.py`** (stdlib-only Python; see its README), which converts `![[embeds]]`, `[[links]]` and `cover:` wikilinks, and copies attachments. Run it with `--dry-run` first, then `npm run build`. Do NOT set up a symlink or live-sync between the vault and this repo (avoids two systems watching one file).

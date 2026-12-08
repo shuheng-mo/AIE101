@@ -85,7 +85,7 @@ Frontmatter is passed through verbatim apart from `cover`. It must satisfy
 `site/src/content.config.ts`, so the note needs at least `title`, `date` and
 `summary`. Routing is by tag:
 
-- `tags: [sprint]` → `/roadmap/`
+- `tags: [sprint]` → `/roadmap/`（Season 01「Build in Public」系列文章）
 - `tags: [report]` → `/reports/`
 
 A tag typo is not an error — the article simply appears in neither list.
