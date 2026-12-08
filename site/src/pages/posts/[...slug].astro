@@ -6,13 +6,14 @@ import ShareCard from '../../components/ShareCard.astro';
 import Comments from '../../components/Comments.astro';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('posts');
+  // draft:true means unpublished — never emit a page for it.
+  const posts = await getCollection('posts', ({ data }) => !data.draft);
   return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
 }
 
 const { post } = Astro.props;
 const { Content, headings } = await render(post);
-const { title, series, issue, latin, date, summary, cover, coverAlt } = post.data;
+const { title, series, issue, latin, date, summary, cover, coverAlt, resources } = post.data;
 const dateStr = date.toISOString().slice(0, 10);
 // Outline = the article's H2 section headings (Astro auto-assigns id slugs).
 const toc = headings.filter((h) => h.depth === 2 && h.slug);
@@ -44,6 +45,19 @@ const toc = headings.filter((h) => h.depth === 2 && h.slug);
       <div class="prose">
         <Content />
       </div>
+      {resources && resources.length > 0 && (
+        <aside class="resources" aria-label="相关工程资源">
+          <span class="eyebrow">相关工程资源 · ENGINEERING RESOURCES</span>
+          <ul>
+            {resources.map((r) => (
+              <li>
+                <span class="mono muted res-kind">{r.kind}</span>
+                <a href={r.url} target="_blank" rel="noopener">{r.label}</a>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      )}
       <footer class="article-foot">
         <div class="rule"></div>
         <div class="article-actions">
@@ -93,6 +107,24 @@ const toc = headings.filter((h) => h.depth === 2 && h.slug);
   .article-head .article-summary { font-size: var(--t-lead); margin-top: var(--sp-4); }
   .article-head .rule { margin-top: var(--sp-8); }
   .article-foot { margin-top: var(--sp-16); }
+
+  /* --- related engineering resources (only when frontmatter provides them) --- */
+  .resources {
+    margin-top: var(--sp-12);
+    border-top: var(--hair) solid var(--line);
+    padding-top: var(--sp-6);
+  }
+  .resources ul { list-style: none; margin: var(--sp-4) 0 0; padding: 0; }
+  .resources li {
+    display: flex;
+    align-items: baseline;
+    gap: var(--sp-4);
+    padding: var(--sp-3) 0;
+    border-top: var(--hair) solid var(--line-soft);
+  }
+  .resources li:first-child { border-top: 0; }
+  .res-kind { font-size: var(--t-xs); min-width: 72px; }
+  .resources a { font-size: var(--t-sm); }
   /* like + share read as one control group; .post-endorse brings its own
      vertical padding, so the row needs none of its own */
   .article-actions { display: flex; align-items: center; justify-content: center; gap: var(--sp-4); }

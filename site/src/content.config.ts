@@ -32,6 +32,14 @@ const posts = defineCollection({
     // site-wide default. Not rendered in the article body; see BaseLayout.
     cover: image().optional(),
     coverAlt: z.string().optional(),
+    // Optional "相关工程资源" links rendered after the article body — repo /
+    // source / experiment / release / sprint entries. Honesty rule (AGENTS.md):
+    // only URLs that actually exist; if it cannot be linked, it cannot be claimed.
+    resources: z.array(z.object({
+      kind: z.enum(['repo', 'source', 'experiment', 'release', 'sprint', 'other']).default('other'),
+      label: z.string(),
+      url: z.string().url(),
+    })).optional(),
   }),
 });
 
