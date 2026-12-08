@@ -45,10 +45,10 @@ cd site && npm install && npm run dev
 
 ## 历史归档
 
-2026-12 战略重对齐前，本仓库曾在 `code/` 下公开季度报告 notebook 与 mini-swe-agent 实验（骨架已搭、实验未执行）。完整快照钉在 tag [`archive/pre-blackdog-2026-12`](https://github.com/shuheng-mo/AIE101/tree/archive/pre-blackdog-2026-12)：
+2026-12 战略重对齐前，本仓库曾在 `code/` 下公开两类研究材料。完整快照钉在 tag [`archive/pre-blackdog-2026-12`](https://github.com/shuheng-mo/AIE101/tree/archive/pre-blackdog-2026-12)：
 
-- [2026 Q3 报告方法与数据公示 notebook](https://github.com/shuheng-mo/AIE101/tree/archive/pre-blackdog-2026-12/code/quarterly-report)（归档快照，不再维护；原始数据与 SHA-256 见 notebook 内说明）
-- [Sprint 1 实验骨架（mini-swe-agent × SWE-bench Verified）](https://github.com/shuheng-mo/AIE101/tree/archive/pre-blackdog-2026-12/code/sprints)
+- [2026 Q3 报告方法与数据公示 notebook](https://github.com/shuheng-mo/AIE101/tree/archive/pre-blackdog-2026-12/code/quarterly-report)（正文每张图均在真实数据上重算过；归档快照，不再维护，原始数据与 SHA-256 见 notebook 内说明）
+- [Sprint 1 实验骨架（mini-swe-agent × SWE-bench Verified）](https://github.com/shuheng-mo/AIE101/tree/archive/pre-blackdog-2026-12/code/sprints)（骨架已搭、实验未执行）
 
 旧实验虽未执行，其方法论仍是可复用的研究资产：控制变量、harness 消融、多模型对照、多次独立运行、实验 Manifest、置信区间、pass@k / pass^k、失败模式分类——未来由 BlackDog.ai 按真实研究问题重新采用。
 
