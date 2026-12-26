@@ -1,7 +1,7 @@
 ---
 // Quarterly reports as a journal shelf — big cover tiles, not a text list.
-// The latest issue spans the full row like a current-issue cover; older issues
-// tile two-up beneath it.
+// Every issue gets an identical tile (newest first, sorted upstream): no issue
+// is given a larger slot, so two issues never read as one huge, one tiny.
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 
@@ -57,9 +57,6 @@ const { label = '往期', latin = 'Issues', unit = '期', empty = '首期即将�
     grid-template-columns: 1fr 1fr;
     gap: var(--sp-8) var(--sp-6);
   }
-  /* latest issue = the current cover, full row */
-  .issue-card:first-child { grid-column: 1 / -1; }
-
   .issue-card { display: block; border: 0; }
   .issue-cover {
     width: 100%; height: auto;
@@ -74,7 +71,7 @@ const { label = '往期', latin = 'Issues', unit = '期', empty = '首期即将�
 
   .issue-meta { display: flex; align-items: baseline; gap: var(--sp-3); margin-bottom: var(--sp-2); }
   .issue-date { font-size: var(--t-xs); margin-left: auto; }
-  .issue-title { margin: 0 0 var(--sp-2); font-size: var(--t-h3); transition: color .18s ease; }
+  .issue-title { margin: 0 0 var(--sp-2); font-size: var(--t-h3); text-wrap: balance; transition: color .18s ease; }
   .issue-card:hover .issue-title { color: var(--gold); }
   .issue-title .latin { margin-right: 0.35em; color: var(--gold); }
   .issue-summary { margin: 0; font-size: var(--t-sm); line-height: var(--lh-body); max-width: 68ch; }
