@@ -36,6 +36,9 @@ const year = new Date().getFullYear();
   .footer-nav a { color: var(--text-body); border: 0; font-size: var(--t-sm); }
   .footer-nav a:hover { color: var(--gold); }
   .sig { display: inline-flex; align-items: center; gap: var(--sp-3); }
-  .sig img { display: block; opacity: 0.9; }
+  /* The global `img { height: auto }` (there for optimised article images)
+     cancels the HTML height attribute, and this SVG has no intrinsic size. */
+  .sig img { display: block; height: 20px; width: auto; opacity: 0.9; }
+  .sig .eyebrow { white-space: nowrap; }
   .copy { margin: 0; font-size: var(--t-xs); width: 100%; }
 </style>
