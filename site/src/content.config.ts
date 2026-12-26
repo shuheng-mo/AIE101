@@ -22,9 +22,8 @@ const posts = defineCollection({
     latin: z.string().optional(),    // Latin/number display line, e.g. "C++"
     date: z.coerce.date(),
     summary: z.string(),
-    // tags drive routing/grouping: "sprint" → the learning roadmap
-    // (pages/roadmap.astro), "report" → the quarterly industry research
-    // (pages/reports.astro). Both lists render automatically — see lib/posts.ts.
+    // tags drive routing/grouping: "report" → the quarterly industry research
+    // (pages/reports.astro). The list renders automatically — see lib/posts.ts.
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
     // Social/OG card image, relative to the article's own directory
@@ -33,10 +32,10 @@ const posts = defineCollection({
     cover: image().optional(),
     coverAlt: z.string().optional(),
     // Optional "相关工程资源" links rendered after the article body — repo /
-    // source / experiment / release / sprint entries. Honesty rule (AGENTS.md):
+    // source / experiment / release entries. Honesty rule (AGENTS.md):
     // only URLs that actually exist; if it cannot be linked, it cannot be claimed.
     resources: z.array(z.object({
-      kind: z.enum(['repo', 'source', 'experiment', 'release', 'sprint', 'other']).default('other'),
+      kind: z.enum(['repo', 'source', 'experiment', 'release', 'other']).default('other'),
       label: z.string(),
       url: z.string().url(),
     })).optional(),

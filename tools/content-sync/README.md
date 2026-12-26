@@ -85,10 +85,9 @@ Frontmatter is passed through verbatim apart from `cover`. It must satisfy
 `site/src/content.config.ts`, so the note needs at least `title`, `date` and
 `summary`. Routing is by tag:
 
-- `tags: [sprint]` → `/roadmap/`（Season 01「Build in Public」系列文章）
 - `tags: [report]` → `/reports/`
 
-A tag typo is not an error — the article simply appears in neither list.
+A tag typo is not an error — the article simply does not appear in the list.
 
 `cover` is optional and feeds the social/OG card only; it is not rendered in the
 article body. Without it, sharing falls back to `site/public/og-default.png`.

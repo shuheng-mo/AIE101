@@ -10,24 +10,12 @@
 
 ## 定位与内容线
 
-本仓库只存放**网站与文章**（Astro 站点 + 内容管线），不托管工程实验源码。三条内容线：
+本仓库只存放**网站与文章**（Astro 站点 + 内容管线），不托管工程实验源码。两条内容线：
 
 | 线 | 内容 | 入口 |
 | --- | --- | --- |
-| 01 · Build in Public | 旗舰项目 BlackDog.ai 的真实研发公开：工程问题、技术决策、实验结果与失败案例，按 Season / Sprint 组织 | [路线图](https://aie101.shuheng-mo.com/roadmap/) |
-| 02 · Engineering Research | 独立深度技术研究：源码阅读、论文解读、方案比较、Benchmark 与消融研究 | 随文章发布 |
-| 03 · Quarterly Reports | 季度行业研究报告：学术、工程、叙事与招聘市场四维校准 | [季度报告](https://aie101.shuheng-mo.com/reports/) |
-
-## 旗舰项目 BlackDog.ai
-
-**BlackDog.ai** — *A Lifelong Exploration of Artificial Intelligence.*
-
-一个持续演进的个人 AI 系统与开放工程实验室。通过 AIE101，公开探索从 Chat、Agent Harness 到 AI Infrastructure 与模型研究的全过程。
-
-- 仓库：<https://github.com/shuheng-mo/blackdog.ai>
-- 当前状态：Season 01《从对话到行动》· Sprint 0 · **Planned**（全部 Sprint 如实标记，无已发布内容）
-
-工程实现、实验与复现入口都在 BlackDog.ai 仓库；本仓库不存放、也不镜像工程源码。
+| 01 · Engineering Research | 独立深度技术研究：源码阅读、论文解读、方案比较、Benchmark 与消融研究 | 随文章发布 |
+| 02 · Quarterly Reports | 季度行业研究报告：学术、工程、叙事与招聘市场四维校准 | [季度报告](https://aie101.shuheng-mo.com/reports/) |
 
 ## 开发与发布
 
@@ -45,12 +33,12 @@ cd site && npm install && npm run dev
 
 ## 历史归档
 
-2026-12 战略重对齐前，本仓库曾在 `code/` 下公开两类研究材料。完整快照钉在 tag [`archive/pre-blackdog-2026-12`](https://github.com/shuheng-mo/AIE101/tree/archive/pre-blackdog-2026-12)：
+2026-12 战略重对齐前，本仓库曾在 `code/` 下公开两类研究材料。完整快照钉在提交 [`e73f69a`](https://github.com/shuheng-mo/AIE101/tree/e73f69afc1f967419cb0d0050473b0d297f0d8ee)：
 
-- [2026 Q3 报告方法与数据公示 notebook](https://github.com/shuheng-mo/AIE101/tree/archive/pre-blackdog-2026-12/code/quarterly-report)（正文每张图均在真实数据上重算过；归档快照，不再维护，原始数据与 SHA-256 见 notebook 内说明）
-- [Sprint 1 实验骨架（mini-swe-agent × SWE-bench Verified）](https://github.com/shuheng-mo/AIE101/tree/archive/pre-blackdog-2026-12/code/sprints)（骨架已搭、实验未执行）
+- [2026 Q3 报告方法与数据公示 notebook](https://github.com/shuheng-mo/AIE101/tree/e73f69afc1f967419cb0d0050473b0d297f0d8ee/code/quarterly-report)（正文每张图均在真实数据上重算过；归档快照，不再维护，原始数据与 SHA-256 见 notebook 内说明）
+- [Sprint 1 实验骨架（mini-swe-agent × SWE-bench Verified）](https://github.com/shuheng-mo/AIE101/tree/e73f69afc1f967419cb0d0050473b0d297f0d8ee/code/sprints)（骨架已搭、实验未执行）
 
-旧实验虽未执行，其方法论仍是可复用的研究资产：控制变量、harness 消融、多模型对照、多次独立运行、实验 Manifest、置信区间、pass@k / pass^k、失败模式分类——未来由 BlackDog.ai 按真实研究问题重新采用。
+旧实验虽未执行，其方法论仍是可复用的研究资产：控制变量、harness 消融、多模型对照、多次独立运行、实验 Manifest、置信区间、pass@k / pass^k、失败模式分类。
 
 ---
 

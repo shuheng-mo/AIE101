@@ -184,7 +184,7 @@ blockquote {
 .page-head h1 { font-size: var(--t-h1); margin: var(--sp-3) 0 var(--sp-3); }
 .page-head .lead { font-size: var(--t-lead); max-width: 52ch; }
 
-/* --- narrow document column for prose pages (about, roadmap) --- */
+/* --- narrow document column for prose pages (about) --- */
 .doc { max-width: 68ch; padding-bottom: var(--sp-8); }
 
 /* --- utility --- */

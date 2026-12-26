@@ -49,3 +49,9 @@ docs/superpowers/
 # 设计系统源文件 —— 权威源仅本地留存；仓库内提交的是 site/public/design-system/ 那份
 # 服务副本。前导斜杠锚定根目录，避免误伤 site/public/design-system/。
 /design-system/
+
+# tokenade — per-project cache / scaffold flag / dedup refs
+.tokenade/
+
+# tokenade — legacy per-project embedding model cache (now global)
+.fastembed_cache/
