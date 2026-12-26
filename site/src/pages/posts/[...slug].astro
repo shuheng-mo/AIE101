@@ -168,8 +168,10 @@ const toc = headings.filter((h) => h.depth === 2 && h.slug);
   .toc a[data-active]::before { opacity: 1; }
 
   @media (max-width: 900px) {
-    .article-layout { grid-template-columns: 1fr; gap: 0; }
-    .article { margin-inline: auto; }
+    /* No auto margin on .article here: in a grid it switches the item from
+       stretch to fit-content, and an unwrappable <pre> then makes the article
+       wider than the screen. */
+    .article-layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
     .toc { display: none; }
   }
 </style>

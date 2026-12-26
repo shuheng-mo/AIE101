@@ -127,6 +127,8 @@ img {
   margin: var(--sp-8) 0;
   border: var(--hair) solid var(--line);
 }
+/* a table wider than the column scrolls in place instead of widening the page */
+.prose table { display: block; overflow-x: auto; }
 
 blockquote {
   margin: var(--sp-6) 0;
